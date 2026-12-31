@@ -96,7 +96,7 @@ const onda=v=>String(Math.round(v*10)/10).replace('.',',');
 // Oyuncunun o anki güçleri: duraklatma ekranı ve kart seçince çıkan yazı bunu kullanır
 const gucler=()=>[['⚔️','Hasar','+%'+Math.round((p.guc-1)*100)],['🌀','Saldırı hızı','+%'+Math.round((p.c.cd/p.cd-1)*100)],['👢','Koşu hızı',(p.sp<164.9?'-%':'+%')+Math.abs(Math.round((p.sp/165-1)*100))],['❤️','Azami can',String(Math.round(p.max))],['🛡️','Az hasar','%'+Math.round((1-p.zirh)*100)],['🎯','Kritik şansı','%'+Math.round(4*P.krit+5*p.rk)],['🩹','Can / saniye','+'+onda(G('sifa')+p.rs*.4)],['🧲','Çekim',String(Math.round(p.mag))],['📚','Çift tecrübe','%'+Math.round(4*P.bilgi+10*p.rx)]];
 function gucFarki(once){const L=gucler(),i=L.findIndex((q,i)=>q[2]!=once[i][2]);if(i>=0)fx.push({text:L[i][0]+' '+L[i][1]+': '+once[i][2]+' → '+L[i][2],t:2.5})}
-const SURUM='2.7',SIKKE='<i style="display:inline-block;width:13px;height:13px;border-radius:50%;vertical-align:-2px;background:radial-gradient(circle at 35% 30%,#fff0b0,#e8b52f 55%,#9c6b12);box-shadow:0 0 0 1px #6b4708"></i>';
+const SURUM='2.8',SIKKE='<i style="display:inline-block;width:13px;height:13px;border-radius:50%;vertical-align:-2px;background:radial-gradient(circle at 35% 30%,#fff0b0,#e8b52f 55%,#9c6b12);box-shadow:0 0 0 1px #6b4708"></i>';
 const zt=()=>t*(p.kisa?1.6:1),SON=()=>p.kisa?900.5:1800;
 let mi=0,krk=new Map,ecan=new Map,adim=0;const HR=[
 {n:'Kale Ovası',g:'200 zombi öldür',hedef:200,v:()=>p.kill,odul:150,bg:'#2b3a2e',nk:'#35473a',yol:'#5a4a33',ev:'🏰',den:6,sus:['cam','agac','mezar','kaya','fici','cali']},
@@ -183,7 +183,7 @@ if(!p.evo&&p.item&&p.w>=8){p.evo=true;say('evrim');evrimYaz(p.c.evo)}})
 if(p.yen>0)btn('🎲 Kartları yenile',p.yen+' hak kaldı',()=>{p.yen--;levelUp(title)})}
 const M=[{i:'🧟',h:1,s:1,d:12},{n:'İskeletler',i:'💀',h:1.6,s:1.2,d:15},{n:'Gulyabaniler',i:'👹',h:2.6,s:1.1,d:20},{n:'Hortlaklar',i:'👻',h:3.5,s:1.35,d:24},{n:'İblisler',i:'👿',h:5,s:1.35,d:30},{n:'Ejder yavruları',i:'🐲',h:8,s:1.4,d:38}];
 function zombie(big){const tier=Math.min(5,(zt()/60)|0),T=M[Math.random()<.4?tier:rnd(tier+1)|0];const a=rnd(6.283),r=Math.hypot(W,H)/2+40,m=zt()/60,Q=big?null:tipSec(),hp=big?2200*(1+m*.45)*(1+zor()*ZK.boss):25*(1+m*.55)*Math.sqrt(T.h)*Q.h*(1+zor()*ZK.can);
-en.push({x:p.x+Math.cos(a)*r,y:p.y+Math.sin(a)*r,hp,max:hp,r:big?38:13,sp:big?82:1.15*(1+zor()*.12)*MD().hiz*Math.min(130,(45+rnd(30))*T.s+zt()*.1)*(Q?Q.s:1),i:Q?Q.i:T.i,tip:Q,kal:Q&&Q.oz=='kalkan'?hp*.8:0,dmg:big?40:T.d,boss:big,hit:0,ice:0})}
+en.push({x:p.x+Math.cos(a)*r,y:p.y+Math.sin(a)*r,hp,max:hp,r:big?38:13,sp:big?82:1.15*(1+zor()*.19)*MD().hiz*Math.min(130,(45+rnd(30))*T.s+zt()*.1)*(Q?Q.s:1),i:Q?Q.i:T.i,tip:Q,kal:Q&&Q.oz=='kalkan'?hp*.8:0,dmg:big?40:T.d,boss:big,hit:0,ice:0})}
 function obs(i,j){const h=(Math.imul(i,73856093)^Math.imul(j,19349663))>>>0,x=i*160+40+h%80,y=j*160+40+(h>>>8)%80,road=v=>Math.abs(((v%800)+800)%800-400)<60;
 return (h>>>16)%10<HR[mi].den&&!road(x)&&!road(y)&&Math.hypot(x,y)>150&&!(krk.get(i*100003+j)>t)?{x,y,k:(h>>>20)%6,ad:HR[mi].sus[(h>>>20)%6],no:i*100003+j,lan:(h>>>24)%3==0}:null}
 function block(o,r,slide){const hit=(bx,by,br)=>{const dx=o.x-bx,dy=o.y-by,m=Math.hypot(dx,dy),min=br+r;if(m<min&&m>0){o.x=bx+dx/m*min-dy/m*slide;o.y=by+dy/m*min+dx/m*slide}};
@@ -338,7 +338,7 @@ const TP=e=>e.tip&&e.i==e.tip.i?e.tip.oz:'',ACIL=[0,90,240,480],acikTip=()=>ACIL
 let zem=[];
 const yari=()=>Math.max(0,Math.min(1,(t/SON()-.35)/.55));
 // Zorluk: ilk dörtte bir aynı, sonra giderek sertleşir
-const zor=()=>Math.max(0,Math.min(1,(t/SON()-.22)/.68))*[.45,1,1.3][p.z??S.z],ZK={can:2.8,hasar:3.2,boss:2.6,lord:3.2};
+const zor=()=>Math.max(0,Math.min(1,(t/SON()-.22)/.68))*[.45,1,1.3][p.z??S.z],ZK={can:4.4,hasar:5.5,boss:3.5,lord:4.4};
 function tipSec(){const U=OZEL[mi],n=acikTip(),q=U[Math.random()<.35?n-1:rnd(n)|0],s=SINIR[q.oz];return s&&en.filter(e=>TP(e)==q.oz).length>=s?U.find(u=>!SINIR[u.oz]):q}
 function vur(h){if(h>=6){if(p.vt>t)return;p.vt=t+.35}if(p.inv<=0)p.hp-=h*(1+zt()/1500)*(1+zor()*ZK.hasar)*p.zirh*[.5,1,1.6][p.z??S.z]}
 function zemin(q){zem.push(q);if(zem.length>50)zem.shift()}
@@ -972,7 +972,8 @@ C.onpointermove=e=>{if(joy&&joy.id==e.pointerId){joy.x=e.clientX;joy.y=e.clientY
 C.onpointerup=C.onpointercancel=e=>{if(joy&&joy.id==e.pointerId)joy=null};
 onkeydown=e=>{if(e.key=='Escape'){paused?resume():pause();return}key[e.key.toLowerCase()]=true;if(e.code=='Space'){e.preventDefault();ability()}};onkeyup=e=>key[e.key.toLowerCase()]=false;
 // Normal hızda (1x) her şey aynı oranda yavaşlar; güç dengesi değişmez. 2x aynı kalır
-const TEMPO=.88;
+// Oyun ağır başlar, ilk 3 dakikada normal temposuna çıkar
+const tempo=()=>.75+.13*Math.min(1,t/180);
 // ---- Ana menü sahnesi: kızıl ay, kale, seçili kahraman ve gelen sürü ----
 let SAH=null,sahT=0;
 function boyali(g,c){const v=document.createElement('canvas');v.width=g.c.width;v.height=g.c.height;const q=v.getContext('2d');q.drawImage(g.c,0,0);q.globalCompositeOperation='source-atop';q.fillStyle=c;q.fillRect(0,0,v.width,v.height);return{...g,c:v}}
@@ -1005,7 +1006,7 @@ q.fillStyle='#0008';q.beginPath();q.ellipse(w/2,ky,15*o,4.5*o,0,0,TUR);q.fill();
 for(const n of SAH.L)if(on(n))goz(n);
 for(let i=0;i<(S.az?10:36);i++){const s=(i*.618)%1,a=sar(s*w*2+Math.sin(T+i)*20+T*8,w),b=sar(i*83-T*(22+s*34),h);q.globalAlpha=.35+.5*Math.abs(Math.sin(T*2+i));q.fillStyle=i%3?'#ff8a2a':'#ffd06a';q.beginPath();q.arc(a,b,1+s*1.5,0,TUR);q.fill()}
 q.globalAlpha=1}
-function loop(now){if(run&&!big&&last&&now-last<500){p.fs=(p.fs||0)+now-last;p.fn=(p.fn||0)+1;p.ws=(p.ws||0)+now-last;p.wn=(p.wn||0)+1;if(p.ws>1000){p.fmin=Math.min(p.fmin||999,p.wn/p.ws*1000);p.ws=p.wn=0}}const d=Math.min(.05,(now-(last||now))/1000);last=now;for(let n=P.x2?2:1;n--;)if(run&&!big)step(P.x2?d:d*TEMPO);const sh=document.getElementById('sahne');if(sh)sahneCiz(sh,now);else draw(run&&!big?d:0);pb.style.display=run?'block':'none';requestAnimationFrame(loop)}
+function loop(now){if(run&&!big&&last&&now-last<500){p.fs=(p.fs||0)+now-last;p.fn=(p.fn||0)+1;p.ws=(p.ws||0)+now-last;p.wn=(p.wn||0)+1;if(p.ws>1000){p.fmin=Math.min(p.fmin||999,p.wn/p.ws*1000);p.ws=p.wn=0}}const d=Math.min(.05,(now-(last||now))/1000);last=now;for(let n=P.x2?2:1;n--;)if(run&&!big)step(P.x2?d:d*tempo());const sh=document.getElementById('sahne');if(sh)sahneCiz(sh,now);else draw(run&&!big?d:0);pb.style.display=run?'block':'none';requestAnimationFrame(loop)}
 acilis();requestAnimationFrame(loop);
 // Cihaz kaydı boşsa yedekten ya da sayfa yenilenmeden önceki bellekten getir
 if(!cerceve&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
