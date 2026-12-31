@@ -1,0 +1,15 @@
+{
+  "name": "Kıyamet Kalesi",
+  "short_name": "Kıyamet Kalesi",
+  "description": "Ortaçağ temalı zombi hayatta kalma oyunu",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1c1208",
+  "theme_color": "#1c1208",
+  "icons": [
+    { "src": "simge-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "simge-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

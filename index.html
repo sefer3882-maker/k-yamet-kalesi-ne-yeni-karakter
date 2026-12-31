@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kıyamet Kalesi</title>
 <meta name="claude:search" content="Ortaçağ temalı, Vampire Survivors benzeri bir zombi hayatta kalma oyunu. Bir karakter seç, zombilerden kaç, silahını geliştir ve bossu yen.">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Kıyamet Kalesi"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#1c1208"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="simge-180.png"><link rel="icon" href="simge-180.png"><meta name="mobile-web-app-capable" content="yes">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;800&display=swap" rel="stylesheet">
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#1f2a22;color:#efe6cc;font-family:Georgia,serif;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -37,6 +37,9 @@ return{A,m,ok:()=>ok,bos:()=>bos,getItem(k){if(k in m)return m[k];try{return loc
 setItem(k,v){m[k]=v;sira(k,v);try{localStorage.setItem(k,v)}catch(e){ok=false}},
 removeItem(k){m[k]=null;sira(k,null);try{localStorage.removeItem(k)}catch(e){}},
 yedek(f){ac(d=>{try{const s=d.transaction('k').objectStore('k'),o={};let n=A.length;for(const k of A){const r=s.get(k);r.onsuccess=()=>{if(r.result)o[k]=r.result;if(!--n)f(o)}}}catch(e){}})}}})();
+// iPhone/iPad, başka bir sitenin çerçevesindeki hafızayı uygulama kapanınca siler: kayıt orada kalıcı değildir
+const ADRES='https://sefer3882-maker.github.io/k-yamet-kalesi-ne-yeni-karakter/',iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1,
+cerceve=(()=>{try{return self!==top}catch(e){return true}})(),gecici=()=>!depo.ok()||iOS&&cerceve,anaEkran=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
 const C=document.getElementById('c');let x=C.getContext('2d');const ui=document.getElementById('ui'),ab=document.getElementById('ab');
 let W,H;const Z=.67,DPR=Math.min(2,window.devicePixelRatio||1);let ust=0;function size(){W=innerWidth/Z;H=innerHeight/Z;C.width=innerWidth*DPR;C.height=innerHeight*DPR;C.style.width=innerWidth+'px';C.style.height=innerHeight+'px';x.setTransform(DPR*Z,0,0,DPR*Z,0,0);ust=(parseFloat(getComputedStyle(ui).paddingTop)-16)||0}size();onresize=size;
 const K={sov:{n:'Şövalye',i:'🛡️',d:'Kılıç savurur. Kalkanla korunur.',hp:150,cd:.9,ab:'Kalkan',item:'Bileme taşı',evo:'Kutsal kılıç'},
@@ -65,7 +68,7 @@ function market(){const top=ui.scrollTop;ui.innerHTML='<h1>Pazar</h1><div>'+SIKK
 for(const [k,n,d,f,max] of [['can','❤️ Can',l=>'+'+2*G(l)+' can',60,10],['guc','⚔️ Güç',l=>'+%'+G(l)+' hasar',80,10],['hiz','👢 Hız',l=>'+%'+G(l)+' hız',70,5],['hizli','🌀 Çeviklik',l=>'+%'+G(l)+' saldırı hızı',90,5],['zirh','🛡️ Zırh',l=>'%'+G(l)+' az hasar',90,5],['sifa','🩹 Yenilenme',l=>'saniyede +'+(G(l)/10)+' can',120,5],['krit','🎯 Kritik',l=>'%'+2*l+' çift hasar şansı',100,5],['mik','🧲 Mıknatıs',l=>'+'+5*G(l)+' çekim',50,5],['bilgi','📚 Bilgelik',l=>'%'+2*l+' çift tecrübe şansı',110,5],['zengin','💰 Ganimet',l=>'+%'+2*G(l)+' altın',100,5],['yen','🎲 Yeniden çek',l=>'oyun başına '+l+' kart yenileme',200,3],['diril','✨ Diriliş',l=>'bir kez dirilirsin',800,1]]){const l=P[k],fiyat=f*(l+1);
 btn(n+' '+l+'/'+max,(l<max?d(l+1)+' · '+fiyat+' altın':d(l)+' · Tamamlandı'),()=>{if(l<max&&P.altin>=fiyat){P.altin-=fiyat;P[k]++;save();market()}})}
 btn('← Geri','',()=>menu('Kıyamet Kalesi'));ui.scrollTop=top}
-const SURUM='2.1',SIKKE='<i style="display:inline-block;width:13px;height:13px;border-radius:50%;vertical-align:-2px;background:radial-gradient(circle at 35% 30%,#fff0b0,#e8b52f 55%,#9c6b12);box-shadow:0 0 0 1px #6b4708"></i>';
+const SURUM='2.2',SIKKE='<i style="display:inline-block;width:13px;height:13px;border-radius:50%;vertical-align:-2px;background:radial-gradient(circle at 35% 30%,#fff0b0,#e8b52f 55%,#9c6b12);box-shadow:0 0 0 1px #6b4708"></i>';
 const zt=()=>t*(p.kisa?1.6:1),SON=()=>p.kisa?900.5:1800;
 let mi=0,krk=new Map,ecan=new Map,adim=0;const HR=[
 {n:'Kale Ovası',g:'200 zombi öldür',hedef:200,v:()=>p.kill,odul:150,bg:'#2b3a2e',nk:'#35473a',yol:'#5a4a33',ev:'🏰',den:6,sus:['cam','agac','mezar','kaya','fici','cali']},
@@ -95,7 +98,7 @@ kutucuk('👕 Kıyafet',KIY[P.kiy||0][0],kiyafet);
 kutucuk('🛒 Pazar','Kalıcı güç',market);
 kutucuk('🏆 Başarımlar','Rekorlar',basarim);
 kutucuk('⚡ Birleşimler','Silah rehberi',()=>rehber(false));
-kutucuk('🏰 Kalen',eslik()?'Yanında: '+YOLDAS[eslik()][0]:kaleSay()+' / 11 kişi',()=>kaleEkran());kutucuk('🏺 Yadigârlar',yadSay()+' / 9 bulundu',yadigarlar);kutucuk('💾 Kayıt',depo.ok()?'Otomatik · kod':'⚠️ Kodunu al',kayitEkran);kutucuk('👹 Düşmanlar','Özellikleri',()=>dusmanlar());kutucuk('⚙️ Ayarlar','Ses ve müzik',ayarlar);kutucuk('❓ Nasıl oynanır','Engeller, eşyalar',nasil);
+kutucuk('🏰 Kalen',eslik()?'Yanında: '+YOLDAS[eslik()][0]:kaleSay()+' / 11 kişi',()=>kaleEkran());kutucuk('🏺 Yadigârlar',yadSay()+' / 9 bulundu',yadigarlar);kutucuk('💾 Kayıt',gecici()?'⚠️ Kapanınca silinir':'Otomatik · kod',kayitEkran);kutucuk('👹 Düşmanlar','Özellikleri',()=>dusmanlar());kutucuk('⚙️ Ayarlar','Ses ve müzik',ayarlar);kutucuk('❓ Nasıl oynanır','Engeller, eşyalar',nasil);
 const sr=document.createElement('div');sr.style.cssText='font-size:11px;opacity:.6';sr.textContent='Sürüm '+SURUM;ui.append(sr)}
 function geri(){btn('← Ana menü','',()=>menu('Kıyamet Kalesi'))}
 function karakterler(sec){sec=K[sec]?sec:P.kar;const top=ui.scrollTop;ui.innerHTML='<h1>Kahramanlar</h1>';const g=document.createElement('div');g.className='g uc';ui.append(g);
@@ -649,10 +652,17 @@ function yeniOnay(d){ui.innerHTML='<h1>Yarım oyunun var</h1><div style="text-al
 const temizMi=(v,n=0)=>n<9&&(v===null||typeof v=='number'||typeof v=='boolean'||(typeof v=='string'&&v.length<80&&!/[<>&"]/.test(v))||(typeof v=='object'&&Object.entries(v).every(([k,q])=>!/[<>&"]|__proto__/.test(k)&&temizMi(q,n+1))));
 function veriYukle(o){const T={};for(const k of depo.A)if(o[k]){const v=JSON.parse(o[k]);if(!v||typeof v!='object'||!temizMi(v))throw 0;T[k]=v}if(!T['kk-pazar'])throw 0;
 run=false;p=null;for(const k in P)delete P[k];Object.assign(P,JSON.parse(P0),T['kk-pazar']);if(T['kk-ayar'])Object.assign(S,T['kk-ayar']);P.yad=P.yad||{};P.us=P.us||{};gecis();save();apply();if(T['kk-oyun'])depo.setItem('kk-oyun',o['kk-oyun']);else depo.removeItem('kk-oyun');menu('Kıyamet Kalesi')}
-function kayitEkran(){if(p&&!p.bitti)kayit();save();ui.innerHTML='<h1>Kayıt</h1><div style="text-align:center;font-size:14px;max-width:340px">'+(depo.ok()?'✅ Oyunun bu cihaza kendiliğinden kaydediliyor.':'⚠️ Bu tarayıcı kayıt tutmuyor. Çıkmadan önce kayıt kodunu kopyala.')+'<br>Kod; altınını, açtıklarını ve yarım oyununu taşır.</div>';
-btn('📋 Kayıt kodunu kopyala','Notlarına yapıştır ya da başka cihaza gönder',e=>{const o={};for(const k of depo.A){const v=depo.getItem(k);if(v)o[k]=v}kopyala('KK1.'+btoa(unescape(encodeURIComponent(JSON.stringify(o)))),e.currentTarget)});
+const kayitKodu=()=>{const o={};for(const k of depo.A){const v=depo.getItem(k);if(v)o[k]=v}return 'KK1.'+btoa(unescape(encodeURIComponent(JSON.stringify(o))))};
+function koddanYukle(v){if(!v.startsWith('KK1.'))throw 0;veriYukle(JSON.parse(decodeURIComponent(escape(atob(v.slice(4))))))}
+// Adresle gelen kayıt (#KK1....): cihazda kayıt varsa önce sorulur
+function adrestenYukle(){let v='';try{v=decodeURIComponent(location.hash.slice(1))}catch(e){}if(!v.startsWith('KK1.'))return;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+const yukle=()=>{try{koddanYukle(v)}catch(e){menu('Kıyamet Kalesi')}};if(depo.bos())return yukle();if(v==kayitKodu())return;
+ui.innerHTML='<h1>Kayıt geldi</h1><div style="text-align:center;font-size:14px;max-width:340px">Bu cihazda da bir kaydın var. Hangisiyle oynayacaksın?</div>';btn('📥 Gelen kayıt','Bu cihazdaki kaydın yerine geçer',yukle);btn('🏰 Bu cihazdaki kayıt','Gelen kayıt yüklenmez',()=>menu('Kıyamet Kalesi'))}
+function kayitEkran(){if(p&&!p.bitti)kayit();save();ui.innerHTML='<h1>Kayıt</h1><div style="text-align:center;font-size:14px;max-width:340px">'+(!gecici()?'✅ Oyunun bu cihaza kendiliğinden kaydediliyor.'+(iOS&&!anaEkran()?'<br>📱 En sağlamı: Safari\'de Paylaş → Ana Ekrana Ekle, sonra hep oradan aç. Ana ekrandaki oyun ayrı kayıt tutar; kaydını kodla taşı.':''):'⚠️ Burada uygulamayı kapatınca kaydın silinir. '+(cerceve?'Oyunu kendi adresinde aç, kaydın da seninle gelsin.':'Çıkmadan önce kayıt kodunu kopyala.'))+'<br>Kod; altınını, açtıklarını ve yarım oyununu taşır.</div>';
+if(cerceve){const l=document.createElement('a');l.className='s oyna';l.href=ADRES+'#'+kayitKodu();l.target='_blank';l.rel='noopener';l.style.textDecoration='none';l.innerHTML='<b>🏰 Kalıcı kayıtlı oyunu aç</b>Kaydın yanında gelir';ui.append(l)}
+btn('📋 Kayıt kodunu kopyala','Notlarına yapıştır ya da başka cihaza gönder',e=>kopyala(kayitKodu(),e.currentTarget));
 const a=document.createElement('textarea');a.id='kod';a.className='s';a.placeholder='Kayıt kodunu buraya yapıştır';a.setAttribute('aria-label','Kayıt kodu');a.style.cssText='height:80px;font-size:16px;user-select:text;-webkit-user-select:text;touch-action:auto';ui.append(a);
-btn('📥 Koddan yükle','Bu cihazdaki kaydın yerine geçer',e=>{const b=e.currentTarget.querySelector('b');try{const v=a.value.trim();if(!v.startsWith('KK1.'))throw 0;veriYukle(JSON.parse(decodeURIComponent(escape(atob(v.slice(4))))))}catch(h){b.textContent='Kod geçersiz, tamamını yapıştır'}});geri()}
+btn('📥 Koddan yükle','Bu cihazdaki kaydın yerine geçer',e=>{const b=e.currentTarget.querySelector('b');try{const v=a.value.trim();koddanYukle(v)}catch(h){b.textContent='Kod geçersiz, tamamını yapıştır'}});geri()}
 K.suik.kilit=['kill',200];K.imam.kilit=['kuyu',1];
 const ARTI={ok:[4,'ok'],bicak:[3,'bıçak'],ates:[5,'ateş topu'],mizrak:[5,'mızrak'],balta:[4,'balta'],su:[4,'su gölü'],topuz:[4,'topuz'],bumerang:[4,'hançer'],gurz:[4,'geniş alan']};
 const sonraki=k=>{const [n,ad]=ARTI[k],l=(p.ek[k]||0)+1;return !n?'':l%n==0?' · +1 '+ad+'!':' · Sv '+(l+n-l%n)+': +1 '+ad};
@@ -733,7 +743,7 @@ const GOR=new Map(),YON=new WeakMap(),KARE=8,TUR=6.2832;
 // Anahtar başına bir resim. ciz(faz) sağa bakan figürü (0,0) merkezine çizer; say: içi yarı saydam
 function gorAl(ad,k,o,ciz,say){const id=ad+'|'+k+'|'+o.toFixed(2);let g=GOR.get(id);if(g)return g;const s=DPR*Z,X=Math.ceil(36*o*s)+4,U=Math.ceil(44*o*s)+4,A=Math.ceil(26*o*s)+4,yeni=()=>{const c=document.createElement('canvas');c.width=X*2;c.height=U+A;return c};
 const c1=yeni(),c2=yeni(),son=yeni(),a1=c1.getContext('2d',{willReadFrequently:true}),a2=c2.getContext('2d'),a3=son.getContext('2d'),ana=x;a1.setTransform(s,0,0,s,X,U);x=a1;bak=2;kz=0;try{ciz(k/KARE*TUR)}finally{x=ana;bak=0;kz=null}
-const I=a1.getImageData(0,0,X*2,U+A),D=I.data;let sx=X*2,sy=U+A,bx=0,by=0;for(let i=0;i<D.length;i+=4){if(D[i+3]>0){const u=i/4%(X*2),v=i/4/(X*2)|0;if(u<sx)sx=u;if(u>bx)bx=u;if(v<sy)sy=v;if(v>by)by=v}D[i]=18;D[i+1]=11;D[i+2]=9;D[i+3]=Math.max(0,Math.min(255,(D[i+3]-110)*2.6))}a2.putImageData(I,0,0);
+const I=a1.getImageData(0,0,X*2,U+A),D=I.data,I2=a1.createImageData(X*2,U+A),M=I2.data;let sx=X*2,sy=U+A,bx=0,by=0;for(let i=0;i<D.length;i+=4){if(D[i+3]>0){const u=i/4%(X*2),v=i/4/(X*2)|0;if(u<sx)sx=u;if(u>bx)bx=u;if(v<sy)sy=v;if(v>by)by=v}if(D[i+3]>0){const g=D[i]*.3+D[i+1]*.59+D[i+2]*.11;for(let j=0;j<3;j++)M[i+j]=(g+(D[i+j]-g)*1.2)*1.06;M[i+3]=D[i+3]}D[i]=18;D[i+1]=11;D[i+2]=9;D[i+3]=Math.max(0,Math.min(255,(D[i+3]-110)*2.6))}a1.putImageData(I2,0,0);a2.putImageData(I,0,0);
 const w=(o>1.6?2.4:1.7)*s;for(let i=0;i<12;i++)a3.drawImage(c2,Math.cos(i*TUR/12)*w,Math.sin(i*TUR/12)*w);
 if(say){a3.globalCompositeOperation='destination-out';a3.drawImage(c2,0,0);a3.globalCompositeOperation='source-over'}
 a3.drawImage(c1,0,0);{const q=Math.ceil(w)+1;sx=Math.max(0,sx-q);sy=Math.max(0,sy-q);bx=Math.min(X*2,bx+q+1);by=Math.min(U+A,by+q+1);const c=document.createElement('canvas');c.width=bx-sx;c.height=by-sy;c.getContext('2d').drawImage(son,-sx,-sy);g={c,X:(X-sx)/s,U:(U-sy)/s,W:(bx-sx)/s,H:(by-sy)/s}}if(GOR.size>500)GOR.delete(GOR.keys().next().value);GOR.set(id,g);return g}
@@ -772,9 +782,46 @@ sir(q.y+15,()=>{const k=DPR*Z;if(al<1)x.globalAlpha=al;x.drawImage(g.c,Math.roun
 function dusmanTam(e,ox,oy){const a=e.x+ox,b=e.y+oy;if(e.elit)parla(a,b,e);dusmanCiz(e,a,b);if(e.ice>0)dot(a,b,e.r,'#8fd8ff77');if(e.hit>0)dot(a,b,e.r,'#fff8');
 if(e.boss){x.fillStyle='#000';emo('👑',a,b-(e.son?82:48),e.son?40:28);x.fillStyle='#c0392b';x.fillRect(a-40,b+(e.son?60:40),80*e.hp/e.max,7)}}
 function siraCiz(ox,oy){SIR.sort((a,b)=>a.y-b.y);const L=SIR;SIR=[];for(const q of L)q.e?dusmanTam(q.e,ox,oy):q.f()}
-function draw(d){SIR=[];C.style.transform=sars>0&&run?'translate('+(rnd(8)-4)+'px,'+(rnd(8)-4)+'px)':'';sars-=d;if(p&&run){if(p.hp<p.oh-.01){ses('yara');if(!(sars>0))sars=.12}p.oh=p.hp}x.fillStyle=HR[mi].bg;x.fillRect(0,0,W,H);if(!p)return;const ox=W/2-p.x,oy=H/2-p.y;
-x.fillStyle=HR[mi].nk;for(let i=ox%64-64;i<W;i+=64)for(let j=oy%64-64;j<H;j+=64)x.fillRect(i+20,j+20,6,6);
-x.fillStyle=HR[mi].yol;for(let i=((ox+400)%800+800)%800-800;i<W+40;i+=800)x.fillRect(i-35,0,70,H);for(let j=((oy+400)%800+800)%800-800;j<H+40;j+=800)x.fillRect(0,j-35,W,70);
+// ---- Zemin: haritaya göre doku. Kareler bir kez çizilir, sonra yalnızca kopyalanır ----
+const ZEM=['cim','mezar','orman','kar','kum','toprak','batak','tas','lav'],TAS_YOL=[0,1,0,1,0,0,0,1,1];
+let ZG=null;
+const renkYap=(h,k,doy=1)=>{const n=parseInt(h.slice(1),16),c=[n>>16,n>>8&255,n&255],g=c[0]*.3+c[1]*.59+c[2]*.11;return 'rgb('+c.map(v=>Math.max(0,Math.min(255,(g+(v-g)*doy)*k))|0)+')'};
+function zeminYap(){const s=DPR*Z,N=Math.ceil(320*s),T=N/s,h=HR[mi],tur=ZEM[mi]||'cim';let tohum=mi*977+11;const R=a=>{tohum=(tohum*16807)%2147483647;return tohum/2147483647*a},
+zem=renkYap(h.bg,.9,.85),koyu=renkYap(h.bg,.68,.85),acik=renkYap(h.nk,.98,.85),yol=renkYap(h.yol,.88,.8),yolK=renkYap(h.yol,.6,.8),yolA=renkYap(h.yol,1.08,.8);
+const tuval=(w,v)=>{const c=document.createElement('canvas');c.width=w;c.height=v;const q=c.getContext('2d');q.scale(s,s);q.lineCap='round';q.lineJoin='round';return[c,q]};
+const nokta=(q,a,b,r,c)=>{q.fillStyle=c;q.beginPath();q.arc(a,b,r,0,TUR);q.fill()},leke=(q,a,b,r,c,al)=>{for(let i=-1;i<2;i++)for(let j=-1;j<2;j++){const u=a+i*T,v=b+j*T;if(u<-r||u>T+r||v<-r||v>T+r)continue;const g=q.createRadialGradient(u,v,0,u,v,r);g.addColorStop(0,c);g.addColorStop(1,c.replace('rgb','rgba').replace(')',',0)'));q.globalAlpha=al;q.fillStyle=g;q.fillRect(u-r,v-r,r*2,r*2);q.globalAlpha=1}};
+const tutam=(q,a,b,c,z=1)=>{q.strokeStyle=c;q.lineWidth=1.6*z;q.beginPath();for(const k of [-4,-1.5,1.5,4]){q.moveTo(a+k*.6*z,b);q.lineTo(a+k*1.5*z,b-(8-Math.abs(k))*z)}q.stroke()},
+catlak=(q,a,b,l,c,w=1.6)=>{let e=R(TUR);q.strokeStyle=c;q.lineWidth=w;q.beginPath();q.moveTo(a,b);for(let i=0;i<4;i++){e+=R(1.4)-.7;a+=Math.cos(e)*l/4;b+=Math.sin(e)*l/4;q.lineTo(a,b);if(i==1){q.lineTo(a+Math.cos(e+1)*l/4,b+Math.sin(e+1)*l/4);q.moveTo(a,b)}}q.stroke()},
+cakil=(q,a,b,r)=>{q.fillStyle=koyu;q.beginPath();q.ellipse(a,b+r*.35,r*1.15,r*.8,0,0,TUR);q.fill();q.fillStyle=acik;q.beginPath();q.ellipse(a,b,r,r*.7,0,0,TUR);q.fill()};
+// ortak kat: kenardan kenara birleşir, bütün karelerde aynıdır
+const [ort,o]=tuval(N,N);o.fillStyle=zem;o.fillRect(0,0,T+1,T+1);for(let i=0;i<9;i++)leke(o,R(T),R(T),45+R(60),i%2?koyu:acik,i%2?.5:.4);
+if(tur=='tas'){const n=5,k=T/n;for(let j=0;j<n;j++)for(let i=-1;i<n;i++){const a=i*k+(j%2)*k/2,b=j*k,sh=(i+5)%5*7+j*3;o.globalAlpha=.16+(sh%4)*.07;o.fillStyle=sh%3?acik:koyu;o.fillRect(a+1.5,b+1.5,k-3,k-3);if(j%2&&i<0)o.fillRect(a+T+1.5,b+1.5,k-3,k-3);o.globalAlpha=1}o.fillStyle=koyu;for(let j=0;j<n;j++){o.fillRect(0,j*k-1,T+1,2);for(let i=0;i<=n;i++)o.fillRect(i*k+(j%2)*k/2-1,j*k,2,k)}}
+if(tur=='kum'){o.strokeStyle=koyu;o.globalAlpha=.4;o.lineWidth=2;for(let j=0;j<8;j++){o.beginPath();for(let a=-4;a<=T+4;a+=4)o.lineTo(a,j*T/8+18+Math.sin(a/T*TUR*2+j)*6);o.stroke()}o.globalAlpha=1}
+// ayrıntı katı: kenardan içeride kalır, üç farklı kare
+const kareler=[0,1,2].map(()=>{const [c,q]=tuval(N,N);q.drawImage(ort,0,0,T,T);const y=m=>[m+R(T-2*m),m+R(T-2*m)],cok=(n,m,f)=>{for(let i=0;i<n;i++)f(...y(m),i)};
+if(tur=='cim'){cok(34,10,(a,b,i)=>tutam(q,a,b,i%3?acik:koyu,.8+R(.5)));cok(5,8,(a,b,i)=>{for(const k of [0,2.1,4.2])nokta(q,a+Math.cos(k)*2,b+Math.sin(k)*2,1.5,i%2?'#a89a6a':'#8f8a9a');nokta(q,a,b,1.2,'#c9a24a')});cok(5,10,(a,b)=>cakil(q,a,b,2+R(3)))}
+if(tur=='mezar'){cok(14,10,(a,b)=>tutam(q,a,b,acik,.9));cok(4,40,(a,b)=>catlak(q,a,b,44,koyu,2));cok(6,8,(a,b)=>cakil(q,a,b,2+R(3)));cok(2,14,(a,b)=>{q.strokeStyle='#8a8694';q.lineWidth=2.4;q.beginPath();q.moveTo(a-6,b);q.lineTo(a+6,b+3);q.stroke();for(const k of [-1,1]){nokta(q,a+k*7,b+(k>0?4.5:-1.5),1.9,'#8a8694');nokta(q,a+k*7,b+(k>0?1.8:1.4),1.9,'#8a8694')}})}
+if(tur=='orman'){cok(24,10,(a,b,i)=>tutam(q,a,b,i%4?acik:koyu,1+R(.5)));cok(16,8,(a,b,i)=>{q.fillStyle=['#5a4524','#4a3320','#3f4a24'][i%3];q.beginPath();q.ellipse(a,b,4,2,R(3),0,TUR);q.fill()});cok(3,34,(a,b)=>catlak(q,a,b,40,koyu,3))}
+if(tur=='kar'){cok(11,30,(a,b)=>{q.strokeStyle=acik;q.lineWidth=3;q.globalAlpha=.7;q.beginPath();q.arc(a,b+14,18+R(8),-2.4,-.8);q.stroke();q.globalAlpha=1});cok(3,34,(a,b)=>catlak(q,a,b,38,renkYap(h.bg,.72)));cok(18,6,(a,b)=>nokta(q,a,b,1+R(1.4),renkYap(h.nk,1.1)));cok(4,8,(a,b)=>tutam(q,a,b,koyu,.8))}
+if(tur=='kum'){cok(4,40,(a,b)=>catlak(q,a,b,46,koyu));cok(9,8,(a,b)=>cakil(q,a,b,1.6+R(3)));cok(22,5,(a,b)=>nokta(q,a,b,.9,koyu));cok(3,10,(a,b)=>tutam(q,a,b,'#6b5a30',.9))}
+if(tur=='toprak'){cok(13,10,(a,b,i)=>tutam(q,a,b,i%2?'#5a5a34':acik,.9+R(.4)));cok(5,40,(a,b)=>catlak(q,a,b,40,koyu));cok(9,8,(a,b)=>cakil(q,a,b,1.6+R(3)));cok(6,8,(a,b)=>{q.strokeStyle='#8a7434';q.lineWidth=1.3;q.beginPath();q.moveTo(a-4,b-1);q.lineTo(a+4,b+2);q.stroke()})}
+if(tur=='batak'){cok(4,40,(a,b)=>{const u=20+R(16),v=u*.5;q.fillStyle=koyu;q.beginPath();q.ellipse(a,b,u,v,0,0,TUR);q.fill();q.fillStyle=renkYap(h.nk,.72,.7);q.beginPath();q.ellipse(a,b+1.5,u-3,v-3,0,0,TUR);q.fill();q.strokeStyle=acik;q.globalAlpha=.8;q.lineWidth=1.5;q.beginPath();q.ellipse(a-u*.2,b-v*.15,u*.4,v*.3,0,3.4,5.6);q.stroke();q.globalAlpha=1});cok(22,12,(a,b,i)=>tutam(q,a,b,i%3?acik:koyu,1+R(.7)))}
+if(tur=='tas'){cok(7,34,(a,b)=>catlak(q,a,b,36,koyu));cok(6,8,(a,b)=>cakil(q,a,b,1.5+R(2)));cok(6,10,(a,b)=>tutam(q,a,b,'#4a5238',.7))}
+if(tur=='lav'){cok(7,40,(a,b)=>catlak(q,a,b,46,koyu,2.4));cok(3,46,(a,b)=>{const m=tohum;catlak(q,a,b,48,'#6e2413',5);tohum=m;catlak(q,a,b,48,'#c2501e',1.8)});cok(9,8,(a,b)=>cakil(q,a,b,2+R(3.5)));cok(14,5,(a,b)=>nokta(q,a,b,1,'#8a3a1e'))}
+return c});
+// yol şeridi: kenarı dalgalı, boyuna birleşir; altlık (koyu kenar) ve üst ayrı ki kavşakta çizgi kalmasın
+const E=48,dalga=(a,f)=>Math.sin(a/T*TUR*3+f)*2.6+Math.sin(a/T*TUR*7+f*2)*1.8+Math.sin(a/T*TUR*13+f*3)*1.1,serit=(q,g)=>{q.beginPath();for(let a=-2;a<=T+2;a+=2)q.lineTo(a,E-g+dalga(a,1));for(let a=T+2;a>=-2;a-=2)q.lineTo(a,E+g+dalga(a,4));q.closePath();q.fill()};
+const V=Math.ceil(E*2*s),[alt,qa]=tuval(N,V),[us,qu]=tuval(N,V);qa.globalAlpha=.55;qa.fillStyle=koyu;serit(qa,38);qa.globalAlpha=1;qa.fillStyle=yolK;serit(qa,35);
+if(tur!='tas'&&tur!='lav')for(let i=0;i<26;i++){const a=8+R(T-16),k=i%2?1:-1;tutam(qa,a,E+k*36+dalga(a,k>0?4:1)+(k>0?4:1),i%3?acik:koyu,.8+R(.4))}
+qu.fillStyle=yol;serit(qu,32);qu.save();qu.globalCompositeOperation='source-atop';
+if(TAS_YOL[mi]){const n=Math.round(T/15),k=T/n;for(let j=0;j<7;j++)for(let i=-1;i<=n;i++){const m=((i+n)%n)*5+j*3,a=i*k+(j%2)*k/2;qu.globalAlpha=.55;qu.fillStyle=m%3?yolA:yolK;qu.beginPath();qu.roundRect?qu.roundRect(a+1,E-33+j*9.6,k-2.2,8,3):qu.rect(a+1,E-33+j*9.6,k-2.2,8);qu.fill()}}
+else{qu.fillStyle=yolK;for(const y of [-13,13]){qu.globalAlpha=.35;qu.beginPath();for(let a=-2;a<=T+2;a+=4)qu.lineTo(a,E+y-3+dalga(a,y)*.5);for(let a=T+2;a>=-2;a-=4)qu.lineTo(a,E+y+3+dalga(a,y)*.5);qu.fill()}qu.globalAlpha=.8;for(let i=0;i<30;i++)nokta(qu,4+R(T-8),E-28+R(56),.9+R(1.8),i%2?yolA:yolK)}qu.restore();
+const dik=c=>{const d=document.createElement('canvas');d.width=V;d.height=N;const q=d.getContext('2d');q.translate(V,0);q.rotate(Math.PI/2);q.drawImage(c,0,0);return d};
+return ZG={mi,s,N,V,E,kareler,y:[[alt,dik(alt)],[us,dik(us)]]}}
+function zeminCiz(ox,oy){const g=ZG&&ZG.mi==mi&&ZG.s==DPR*Z?ZG:zeminYap(),{N,V,s}=g,A=Math.round(ox*s),B=Math.round(oy*s),w=Math.ceil(W*s),h=Math.ceil(H*s);x.save();x.setTransform(1,0,0,1,0,0);
+const i0=Math.floor(-A/N),j0=Math.floor(-B/N),i1=Math.floor((w-A)/N),j1=Math.floor((h-B)/N);for(let i=i0;i<=i1;i++)for(let j=j0;j<=j1;j++)x.drawImage(g.kareler[((Math.imul(i,7349)^Math.imul(j,9151))>>>0)%3],i*N+A,j*N+B);
+const ust=v=>Math.round(v-V/2);for(const [yat,dik] of g.y){for(let k=Math.floor((-oy-450)/800);k<=(H-oy-350)/800;k++)for(let i=i0;i<=i1;i++)x.drawImage(yat,i*N+A,ust((k*800+400)*s+B));for(let k=Math.floor((-ox-450)/800);k<=(W-ox-350)/800;k++)for(let j=j0;j<=j1;j++)x.drawImage(dik,ust((k*800+400)*s+A),j*N+B)}x.restore()}
+function draw(d){SIR=[];C.style.transform=sars>0&&run?'translate('+(rnd(8)-4)+'px,'+(rnd(8)-4)+'px)':'';sars-=d;if(p&&run){if(p.hp<p.oh-.01){ses('yara');if(!(sars>0))sars=.12}p.oh=p.hp}x.fillStyle=HR[mi].bg;x.fillRect(0,0,W,H);if(!p)return;const ox=W/2-p.x,oy=H/2-p.y;zeminCiz(ox,oy);
 for(let i=Math.floor(-ox/160)-1;i<=(W-ox)/160;i++)for(let j=Math.floor(-oy/160)-1;j<=(H-oy)/160+1;j++){const q=obs(i,j);if(q)nesneSirala(q,ox,oy)}
 golge(ox,oy-30,50);{const K={x:0,y:-45},B=[0,48,86],al=solma('kale',arkada(p,K,B)?.8:1);sir(-30,()=>{x.globalAlpha=al;x.fillStyle='#000';emo(HR[mi].ev,ox,oy-70,96);x.globalAlpha=1})}
 for(const g of gem){if(g.b){x.fillStyle='#000';emo(g.b,g.x+ox,g.y+oy,22)}else dot(g.x+ox,g.y+oy,9,'#e8c26833'),dot(g.x+ox,g.y+oy,4,'#ffd766')}
@@ -812,5 +859,7 @@ onkeydown=e=>{if(e.key=='Escape'){paused?resume():pause();return}key[e.key.toLow
 function loop(now){if(run&&!big&&last&&now-last<500){p.fs=(p.fs||0)+now-last;p.fn=(p.fn||0)+1;p.ws=(p.ws||0)+now-last;p.wn=(p.wn||0)+1;if(p.ws>1000){p.fmin=Math.min(p.fmin||999,p.wn/p.ws*1000);p.ws=p.wn=0}}const d=Math.min(.05,(now-(last||now))/1000);last=now;for(let n=P.x2?2:1;n--;)if(run&&!big)step(d);draw(run&&!big?d:0);pb.style.display=run?'block':'none';requestAnimationFrame(loop)}
 menu('Kıyamet Kalesi');requestAnimationFrame(loop);
 // Cihaz kaydı boşsa yedekten ya da sayfa yenilenmeden önceki bellekten getir
+if(!cerceve&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 {const getir=o=>{if(o&&o['kk-pazar']&&depo.bos()&&!p)try{veriYukle(o)}catch(e){}};if(depo.bos())depo.yedek(getir);else for(const k of depo.A){const v=depo.getItem(k);if(v)depo.setItem(k,v)}const h=window.claude&&claude.hot;if(h&&h.snapshot){h.snapshot(()=>{if(p&&!p.bitti)kayit();return{...depo.m}});if(h.ready)h.ready(getir)}}
+adrestenYukle();
 </script></body></html>
