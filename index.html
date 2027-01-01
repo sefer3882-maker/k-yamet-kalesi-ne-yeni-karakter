@@ -86,17 +86,19 @@ const P={bas:{},rt:0,rl:0,altin:0,can:0,guc:0,hiz:0,mik:0,zirh:0,zengin:0,diril:
 function save(){try{depo.setItem('kk-pazar',JSON.stringify(P))}catch(e){}}
 const yarim=()=>{const d=oku();return d&&K[d.p.id]?d:null};
 function oyunuBitir(){run=paused=false;p=null;depo.removeItem('kk-oyun');market()}
-function market(emin){const top=ui.scrollTop,d=yarim();ui.innerHTML='<h1>Pazar</h1><div>'+SIKKE+' '+(P.altin|0)+' altın</div>';
+// Fiyat her seviyede hızlanarak artar. İyi giden bir oyun 3-5 bin altın kazandırır
+const ucret=(f,l)=>f.length?f[l]:Math.round(f*(l+1)**1.6/10)*10,bin=v=>String(v).replace(/\B(?=(\d{3})+$)/g,'.');
+function market(emin){const top=ui.scrollTop,d=yarim();ui.innerHTML='<h1>Pazar</h1><div>'+SIKKE+' '+bin(P.altin|0)+' altın</div>';
 if(d){const y=document.createElement('div');y.style.cssText='text-align:center;max-width:340px;font-size:14px';y.textContent='🔒 Yarım oyunun var. Pazar, oyun bitince açılır; aldıkların bir sonraki oyunda işler.';ui.append(y);
 btn('⏵ Devam et',K[d.p.id].n+' · Sv '+(d.p.lv|0)+' · '+((d.t/60)|0)+':'+String((d.t|0)%60).padStart(2,'0'),devam);ui.lastChild.classList.add('oyna');btn(emin===1?'⚠️ Emin misin? Tekrar dokun':'🏳️ Oyunu bitir','Yarım oyun silinir, altınların kalır',emin===1?oyunuBitir:()=>market(1))}
-for(const [k,n,yaz,f,max] of [['can','❤️ Can','+# can',60,10],['guc','⚔️ Güç','+%# hasar',80,10],['hiz','👢 Hız','+%# koşu hızı',70,5],['hizli','🌀 Çeviklik','+%# saldırı hızı, bütün silahlara',90,5],['zirh','🛡️ Zırh','%# az hasar',90,5],['sifa','🩹 Yenilenme','saniyede +# can',120,5],['krit','🎯 Kritik','%# çift hasar şansı',100,5],['mik','🧲 Mıknatıs','+# çekim (temel 90)',50,5],['bilgi','📚 Bilgelik','%# çift tecrübe şansı',110,5],['zengin','💰 Ganimet','+%# altın',100,5],['yen','🎲 Yeniden çek','oyun başına # kart yenileme',200,3],['diril','✨ Diriliş','bir kez dirilirsin',800,1]]){const l=P[k],fiyat=f*(l+1),de=v=>yaz.replace('#',onda((MG[k]||1)*v));
-btn((d?'🔒 ':'')+n+' '+l+'/'+max,l>=max?de(l)+' · Tamamlandı':(l&&max>1?'Şimdi '+de(l)+'<br>Sonra ':'')+de(l+1)+' · '+fiyat+' altın',()=>{if(!yarim()&&l<max&&P.altin>=fiyat){P.altin-=fiyat;P[k]++;save();market()}});if(d||l<max&&P.altin<fiyat)ui.lastChild.style.opacity=.55}
+for(const [k,n,yaz,f,max] of [['can','❤️ Can','+# can',90,10],['guc','⚔️ Güç','+%# hasar',120,10],['hiz','👢 Hız','+%# koşu hızı',250,5],['hizli','🌀 Çeviklik','+%# saldırı hızı, bütün silahlara',300,5],['zirh','🛡️ Zırh','%# az hasar',300,5],['sifa','🩹 Yenilenme','saniyede +# can',250,5],['krit','🎯 Kritik','%# çift hasar şansı',250,5],['mik','🧲 Mıknatıs','+# çekim (temel 90)',150,5],['bilgi','📚 Bilgelik','%# çift tecrübe şansı',250,5],['zengin','💰 Ganimet','+%# altın',250,5],['yen','🎲 Yeniden çek','oyun başına # kart yenileme',[500,1500,3000],3],['diril','✨ Diriliş','oyun başına # kez dirilirsin',[2000,5000],2]]){const l=P[k],fiyat=ucret(f,l),de=v=>yaz.replace('#',onda((MG[k]||1)*v));
+btn((d?'🔒 ':'')+n+' '+l+'/'+max,l>=max?de(l)+' · Tamamlandı':(l&&max>1?'Şimdi '+de(l)+'<br>Sonra ':'')+de(l+1)+' · '+bin(fiyat)+' altın',()=>{if(!yarim()&&l<max&&P.altin>=fiyat){P.altin-=fiyat;P[k]++;save();market()}});if(d||l<max&&P.altin<fiyat)ui.lastChild.style.opacity=.55}
 btn('← Geri','',()=>menu('Kıyamet Kalesi'));ui.scrollTop=top}
 const onda=v=>String(Math.round(v*10)/10).replace('.',',');
 // Oyuncunun o anki güçleri: duraklatma ekranı ve kart seçince çıkan yazı bunu kullanır
 const gucler=()=>[['⚔️','Hasar','+%'+Math.round((p.guc-1)*100)],['🌀','Saldırı hızı','+%'+Math.round((p.c.cd/p.cd-1)*100)],['👢','Koşu hızı',(p.sp<164.9?'-%':'+%')+Math.abs(Math.round((p.sp/165-1)*100))],['❤️','Azami can',String(Math.round(p.max))],['🛡️','Az hasar','%'+Math.round((1-p.zirh)*100)],['🎯','Kritik şansı','%'+Math.round(4*P.krit+5*p.rk)],['🩹','Can / saniye','+'+onda(G('sifa')+p.rs*.4)],['🧲','Çekim',String(Math.round(p.mag))],['📚','Çift tecrübe','%'+Math.round(4*P.bilgi+10*p.rx)]];
 function gucFarki(once){const L=gucler(),i=L.findIndex((q,i)=>q[2]!=once[i][2]);if(i>=0)fx.push({text:L[i][0]+' '+L[i][1]+': '+once[i][2]+' → '+L[i][2],t:2.5})}
-const SURUM='2.8',SIKKE='<i style="display:inline-block;width:13px;height:13px;border-radius:50%;vertical-align:-2px;background:radial-gradient(circle at 35% 30%,#fff0b0,#e8b52f 55%,#9c6b12);box-shadow:0 0 0 1px #6b4708"></i>';
+const SURUM='2.9',SIKKE='<i style="display:inline-block;width:13px;height:13px;border-radius:50%;vertical-align:-2px;background:radial-gradient(circle at 35% 30%,#fff0b0,#e8b52f 55%,#9c6b12);box-shadow:0 0 0 1px #6b4708"></i>';
 const zt=()=>t*(p.kisa?1.6:1),SON=()=>p.kisa?900.5:1800;
 let mi=0,krk=new Map,ecan=new Map,adim=0;const HR=[
 {n:'Kale Ovası',g:'200 zombi öldür',hedef:200,v:()=>p.kill,odul:150,bg:'#2b3a2e',nk:'#35473a',yol:'#5a4a33',ev:'🏰',den:6,sus:['cam','agac','mezar','kaya','fici','cali']},
@@ -238,7 +240,7 @@ if(!e.boss&&!e.yarasa&&!e.giz)block(e,e.r,e.sp*d*.6);
 if(m<e.r+12&&e.dmg&&!(e.hava>t)&&!e.giz&&!(e.yat>t)){temas(e,d);if(p.inv<=0)p.hp-=e.dmg*1.35*(1+zt()/900)*(1+zor()*ZK.hasar)*p.zirh*[.5,1,1.6][p.z??S.z]*d}}
 for(const g of gem){const m=dist(g,p)||1;if(m<p.mag||g.cek){const v=Math.min(m,(g.cek?700:320)*d);g.x+=(p.x-g.x)/m*v;g.y+=(p.y-g.y)/m*v}if(m<18&&!g.got){g.got=true;if(!g.b)p.xp+=(Math.random()<.04*P.bilgi+.1*p.rx?2:1)*(p.kisa?1.5:1);else if(AL[g.b]){const y=AL[g.b]();if(y)fx.push({text:y,t:1.8})}else if(g.b=='❤️')p.hp=Math.min(p.max,p.hp+35);else if(g.b=='⚡')p.rage=8;else bomb()}}
 en=en.filter(e=>!e.dead&&!e.git);sh=sh.filter(s=>s.life>0);gem=gem.filter(g=>!g.got);
-if(p.hp<=0){if(p.dir){p.dir=0;p.hp=p.max/2;p.inv=3;fx.push({text:'Dirildin!',t:2})}else{menu('Düştün. Tekrar dene');return}}
+if(p.hp<=0){if(p.dir>0){p.dir--;p.hp=p.max/2;p.inv=3;fx.push({text:'Dirildin! '+(p.dir?p.dir+' hakkın kaldı':'Son hakkındı'),t:3})}else{menu('Düştün. Tekrar dene');return}}
 if((chT-=d)<0){chT=25;if(ch.filter(c=>!c.boss&&!c.elit).length<3){const a=rnd(6.283),m=350+rnd(300),c={x:p.x+Math.cos(a)*m,y:p.y+Math.sin(a)*m};block(c,16,0);ch.push(c);fx.push({text:'Bir sandık belirdi!',t:2})}}
 const c=ch.find(c=>dist(c,p)<32);if(c){ch.splice(ch.indexOf(c),1);say('sandik');p.sc++;const o=rnd(4)|0;if(c.boss){evrimVer()||silahGuc();silahGuc()}else if(o==0){P.altin+=20;save();fx.push({text:'Sandık: +20 altın',t:2})}else if(o==1){p.hp=p.max;fx.push({text:'Sandık: can doldu',t:2})}else if(o==2){p.rage=10;fx.push({text:'Sandık: öfke!',t:2})}else levelUp('🎁 Sandık ödülü')}
 gorevler(d);

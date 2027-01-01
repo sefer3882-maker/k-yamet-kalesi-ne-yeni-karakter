@@ -44,7 +44,7 @@ kale, 3 başlangıç kahramanı, bosslar, normal düşmanlar, ağaç ve kayalar.
 - Zombiler ölünce yere yığılsın.
 - Her haritaya ayrı renk havası: mezarlık mor ve sisli, Ejder Dağı kızıl ve küllü.
 
-## Şimdi yapılacak
-1. Projedeki sürüm numarasını kontrol et. 2.0'dan eskiyse dur ve kullanıcıya söyle.
-2. Git ile yedek al.
-3. 1. aşamanın yalnızca 1. adımını yap, ekran görüntüsü göster ve onay bekle.
+## Durum (2.9)
+- 1. aşama bitti: karakterler, derinlik, zemin, emoji yerine çizim, ışık ve hava.
+- Ek olarak yapıldı: yeni ana ekran, hissedilen güçler, pazar fiyatları, zorluk ayarı.
+- Sırada: 2. aşama (Blender, önce Şövalye) ya da "Sonrası için fikirler". Kullanıcı seçecek.
