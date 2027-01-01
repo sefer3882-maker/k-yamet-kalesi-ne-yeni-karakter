@@ -65,4 +65,4 @@ kale, 3 başlangıç kahramanı, bosslar, normal düşmanlar, ağaç ve kayalar.
 - 3.4: dalga sistemi (12 düzen), minik sürüler, mızraklı, humbaracı, keskin okçu, konuk düşmanlar, oyun yöneticisi.
 - Sırada: 2. aşama (Blender, önce Şövalye) ya da "Sonrası için fikirler". Kullanıcı seçecek.
 
-- Görsel yenileme (Blender): sırayla, parça parça. Her parçada seçenek sunulur, yalnız seçilen oyuna girer. 1. parça: Şövalye (`ornek-sovalye.png`).
+- Görsel yenileme (Blender): sırayla, parça parça. Her parçada seçenek sunulur, yalnız seçilen oyuna girer. 1. parça: Şövalye (`ornek-sovalye-2.png`, modeller `blender/sovalye2.py`).
