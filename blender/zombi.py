@@ -1,4 +1,4 @@
-# Sıradan zombi seçenekleri: python zombi.py <klasör> <1|2|3|4> [örnek sayısı | blend]
+# Sıradan zombi seçenekleri: python zombi.py <klasör> <1|2|3|4> [örnek sayısı | blend | oyun]
 import sys,os
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import sovalye2 as Q
@@ -83,8 +83,16 @@ def z4(s,p):   # vahşi zombi: kambur, iri ağızlı
             kil([(0,-.42,1.24),(.05,-.5,1.14),(.08,-.48,1.02)],[.05,.05,.02],mat('#c8405a',0,.3));[kil([(.1*i,.05,1.94),(.14*i,.1,2.08),(.2*i+.03,.2,2.14)],[.025,.02,.004],mat('#2a2030')) for i in(-1,0,1)]
 Z={'1':z1,'2':z2,'3':z3,'4':z4}
 def kur(no,poz):
-    bpy.ops.wm.read_factory_settings(use_empty=True);M.clear();Q.B=None;s={'d':.35,'y':1,'v':-.5}[poz]
+    bpy.ops.wm.read_factory_settings(use_empty=True);M.clear();Q.B=None;s={'d':.35,'y':1,'v':-.5,'1':.75,'2':1.1,'3':-.5,'4':-.85}[poz]
     with grup(r=(0,0,YAW)): Z[no](s,poz)
 if __name__=='__main__':
     if ORN=='blend': kur(NO,'d');sahne(900);bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(os.path.join(CIK,'zombi-%s.blend'%NO)),compress=True);sys.exit()
+    if ORN=='oyun':   # maske: 1 deri, 2 bez
+        Q.BOL={'#8a9a8c':1,'#d8cba8':2,'#c4b48c':2}
+        for poz,px in [(k,144) for k in (sys.argv[4] if len(sys.argv)>4 else 'd1234vb')]:
+            kur(NO,'d' if poz=='b' else poz);sahne(440 if poz=='b' else 144);bpy.context.scene.cycles.samples=48;f=os.path.join(os.path.abspath(CIK),'z%s_%s'%(NO,'b' if poz=='b' else '0'+poz))
+            for e in('','_m'):
+                if e: Q.maske()
+                bpy.context.scene.render.filepath=f+e+'.png';bpy.ops.render.render(write_still=True)
+        sys.exit()
     for poz,px in(('d',620),('y',300),('v',300)): kur(NO,poz);sahne(px);bpy.context.scene.render.filepath=os.path.join(os.path.abspath(CIK),'z%s_%s.png'%(NO,poz));bpy.ops.render.render(write_still=True)
