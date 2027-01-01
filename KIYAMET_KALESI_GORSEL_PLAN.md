@@ -44,13 +44,14 @@ kale, 3 başlangıç kahramanı, bosslar, normal düşmanlar, ağaç ve kayalar.
 - Zombiler ölünce yere yığılsın.
 - Her haritaya ayrı renk havası: mezarlık mor ve sisli, Ejder Dağı kızıl ve küllü.
 
-## Durum (5.3)
+## Durum (5.4)
 - 1. aşama bitti: karakterler, derinlik, zemin, emoji yerine çizim, ışık ve hava.
 - Ek olarak yapıldı: yeni ana ekran, hissedilen güçler, pazar fiyatları, zorluk ayarı.
 - 3.0: zombiler yere yığılıyor, boss girişi, evrimleşen silah elde görünüyor.
 - 3.1: zayıf kahramanlar güçlendi (Okçu, Büyücü, Suikastçı, İmam, Yeniçeri, Gece Bekçisi), Pehlivan biraz azaldı.
 - 3.2: kale dakikalar geçtikçe çatlıyor ve yanıyor.
 - 3.3: her haritanın kendi renk havası var; menü ve oyun içi emojiler çizime döndü.
+- 5.4: Kalkanlı Saf'ın miğferi koyu, paslı demir oldu (şövalyeyle karışmasın). 8. parça: Zombi Kral ve Koçbaşı Devi seçenekleri (`ornek-boss.png`, `blender/boss.py <klasör> krA,krB,kdA,kdB`). krB seçilirse vuruş pozunda kılıcın ucu kareye sığdırılacak.
 - 5.3: yerdeki bütün eşyalar, sandık ve boss sandığı Blender modeliyle (her haritada); fıçı ve mezar her haritada, çalı Kale Ovası'nda. Yeni oynanış: seyrek çıkan barut fıçısı vurulunca patlar, yanından geçilince fitili 0,8 saniyede yanar, yalnız düşmana zarar verir, yakındaki fıçıları da patlatır (`blender/esya.py <klasör> <adlar> oyun`).
 - 5.2: Kale Ovası zemini savaş alanı (3 kare, kenarları ortak) ve kırık taş yol (yatay, dikey ayrı); çam, meşe ve kaya Blender modeliyle, seyrek olarak kuzgunlu çam, fenerli lanetli ağaç ve kılıç saplı kaya (`blender/doga.py <klasör> zemB,camA,camB,agaA,agaB,kayA,kayB oyun`). 7. parça: fıçı, mezar, sandık ve eşya seçenekleri (`ornek-esya.png`, `blender/esya.py`).
 - 5.1: dalga düşmanları Blender modeliyle: Kalkanlı Saf, Mızraklı Akıncı, Keskin Okçu, Humbaracı (9 harita, renkleri haritaya göre boyanır) ve sıçanlar (4 harita) (`blender/dalga.py <klasör> safA,mizB,kesA,humA,sicB oyun`, `paket.py safli=<klasör>/safA mizrakli=<klasör>/mizB keskin=<klasör>/kesA humbaraci=<klasör>/humA sican=<klasör>/sicB`). 6. parça: ağaç, kaya ve zemin seçenekleri (`ornek-doga.png`, `blender/doga.py`).

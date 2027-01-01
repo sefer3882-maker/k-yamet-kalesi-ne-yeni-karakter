@@ -27,7 +27,7 @@ def safA(s,p):   # yuvarlak kalkan
             with grup(-.33,-.7 if not v else -.62,.86,r=(-.05,0,-.4)):
                 dondur([(0,.15),(.25,.13),(.45,.07),(.57,0)],g,rot=(pi/2,0,0),kal=.05,n=36);halka(0,0,0,.57,.045,PIRINC(),(pi/2,0,0),n=36);top(0,-.15,0,.15,PIRINC(),(1,.7,1))
                 for i in range(8): a=i*pi/4;top(.4*sin(a),-.1,.4*cos(a),.04,PIRINC());i%2 or uzuv((.17*sin(a),-.15,.17*cos(a)),(.52*sin(a),-.045,.52*cos(a)),.022,.02,PIRINC())
-        with grup(0,-.03,0,r=(-.14,0,.02)): kafa(t);zyuz(t,z=1.5);kulah(PAS('#8c95a2'));kurk(1.66,.42,.07,y=.03);top(0,.03,2.36,.05,PIRINC());[levha([(0,0),(.07,.14),(0,.34),(-.05,.14)],.02,g,(0,.03,2.34),(0,.5,0))]
+        with grup(0,-.03,0,r=(-.14,0,.02)): kafa(t);zyuz(t,z=1.5);kulah(mat('#4b4340',.5,.6,kir=.6));kurk(1.66,.42,.07,y=.03);top(0,.03,2.36,.05,PIRINC());[levha([(0,0),(.07,.14),(0,.34),(-.05,.14)],.02,g,(0,.03,2.34),(0,.5,0))]
 def safB(s,p):   # iskelet, boydan kalkan
     iskbacak(s,p);g=b_()
     with grup(0,0,.03*abs(s),r=(.08,0,.1*s)):
