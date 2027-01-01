@@ -112,4 +112,4 @@ if __name__=='__main__':
     for no in [n for q in NO.split(',') for n in([e+q[-1] for e in ES] if q in('esA','esB') else [q])]:
         kur(no);e=no not in L2
         if ORN=='blend': (esahne if e else sahne)(700);bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(os.path.join(CIK,no+'.blend')),compress=True);continue
-        (esahne if e else sahne)((96 if e else 168) if ORN=='oyun' else 200 if e else 460);bpy.context.scene.cycles.samples=int(ORN) if ORN.isdigit() else 96;ciz(no)
+        (esahne if e else sahne)((96 if e else 216) if ORN=='oyun' else 200 if e else 460);bpy.context.scene.cycles.samples=int(ORN) if ORN.isdigit() else 96;ciz(no)
