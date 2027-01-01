@@ -51,7 +51,7 @@ def krB(s,p):   # zırhlı ölü hükümdar
             with grup(q*.52,0,1.18,r=(0,q*.45,0)):
                 dondur([(.3,-.08),(.29,.07),(.2,.18),(0,.22)],z,kal=.03,n=26);halka(0,0,-.07,.3,.03,al,n=26);[dondur([(.065,0),(.04,.12),(0,.3)],KEM(),(.13*(i-1)*q,-.02,.18-.03*abs(i-1)),rot=(0,q*.28*(i-1),0),n=12) for i in range(3)]
         if not v: kol2(t,z,1,(.74,-.2,.98),(.58,-.62,1.02),(.16,-.05,1),kilicB,k=1.1,g=.5);kol2(t,z,-1,(-.78,-.1,.96),(-.66,-.52,.92),(0,0,1),k=1.1,g=.5)
-        else: kol2(t,z,1,(.7,-.34,1.12),(.5,-.78,1.06),(.72,-.8,.1),kilicB,k=1.1,g=.5);kol2(t,z,-1,(-.8,-.2,1.2),(-.72,-.5,1.6),(0,0,1),k=1.1,g=.5)
+        else: kol2(t,z,1,(.62,-.36,1.2),(.22,-.8,1.16),(.62,-.9,-.12),kilicB,k=1.1,g=.5);kol2(t,z,-1,(-.8,-.2,1.2),(-.72,-.5,1.6),(0,0,1),k=1.1,g=.5)
         sb=mat('#cfd2cc',0,.9)
         with grup(0,-.05,.04,r=(-.1,0,.02)):
             kafa(t,gen=.94);[top(q*.155,-.33,1.53,.13,IC(),(1,.55,1)) for q in(-1,1)];[top(q*.155,-.4,1.53,.06,mat('#7dff5a',isik=6),(1,.5,1)) for q in(-1,1)];top(0,-.415,1.42,.045,IC(),(1,.5,.9));agiz(1.29,.16,.08)
@@ -102,15 +102,15 @@ def kdB(s,p):   # kuşatma golemi: kütük gövde, koç kafa, çivili yumruk
             with grup(*f,mx=yon(V_)):
                 halka(0,0,-.16,.2,.04,dm,n=20);kutu(0,0,.06,.46,.42,.4,TASM('#8a9098'),.09);[dondur([(.075,0),(.05,.08),(0,.2)],PAS('#c3ccd6'),(x,y,.25),n=10) for x in(-.12,.12) for y in(-.1,.1)];halka(0,0,.06,.27,.035,dm,s=(1,.95,1),n=4)
         with grup(0,-.42,1.52,r=(.3 if not v else .5,0,0),o=1.16): kockafa(mat('#545b67',.65,.42,kenar=.6,kir=.3),None)
-L3=dict(krA=krA,krB=krB,kdA=kdA,kdB=kdB);OL=.92   # kareye sığma ölçüsü
+L3=dict(krA=krA,krB=krB,kdA=kdA,kdB=kdB);OL={'krB':.88}   # kareye sığma ölçüsü
 def kur(no,poz):
     bpy.ops.wm.read_factory_settings(use_empty=True);M.clear();Q.B=None;s={'d':.35,'y':1,'v':-.5,'1':.75,'2':1.1,'3':-.5,'4':-.85}[poz]
-    with grup(r=(0,0,YAW),o=OL): L3[no](s,poz)
+    with grup(r=(0,0,YAW),o=OL.get(no,.92)): L3[no](s,poz)
 if __name__=='__main__':
     for no in NO.split(','):
         if ORN=='blend': kur(no,'d');sahne(900);bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(os.path.join(CIK,no+'.blend')),compress=True);continue
         if ORN=='oyun':
             for poz in(sys.argv[4] if len(sys.argv)>4 else 'd1234vb'):
-                kur(no,'d' if poz=='b' else poz);sahne(440 if poz=='b' else 216);bpy.context.scene.cycles.samples=48;bpy.context.scene.render.filepath=os.path.join(os.path.abspath(CIK),no+'_'+('b' if poz=='b' else '0'+poz)+'.png');bpy.ops.render.render(write_still=True)
+                kur(no,'d' if poz=='b' else poz);sahne(440 if poz=='b' else 300);bpy.context.scene.cycles.samples=48;bpy.context.scene.render.filepath=os.path.join(os.path.abspath(CIK),no+'_'+('b' if poz=='b' else '0'+poz)+'.png');bpy.ops.render.render(write_still=True)
             continue
         for poz,px in(('d',640),('v',400)): kur(no,poz);sahne(px);bpy.context.scene.render.filepath=os.path.join(os.path.abspath(CIK),no+'_'+poz+'.png');bpy.ops.render.render(write_still=True)
