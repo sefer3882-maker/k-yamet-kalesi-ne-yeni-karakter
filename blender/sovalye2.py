@@ -1,9 +1,9 @@
-# Şövalye, ikinci tur (detaylı): python sovalye2.py <klasör> <1|2|3|4> [örnek sayısı] | blend
+# Şövalye: python sovalye2.py <klasör> <1|2|3|4> [örnek sayısı | blend | oyun]
 import bpy,bmesh,math,sys,os
 from mathutils import Vector,Matrix
 from math import sin,cos,pi
 CIK,NO=sys.argv[1],sys.argv[2];ORN=sys.argv[3] if len(sys.argv)>3 else '72'
-YAW=.5;M={};B=None;V=Vector
+YAW=.5;EV=0;M={};B=None;V=Vector
 KAM=Matrix.Rotation(-YAW,3,'Z')@V((0,-cos(.4),sin(.4)))
 def lin(x): x=int(x,16)/255; return x/12.92 if x<=.04045 else ((x+.055)/1.055)**2.4
 def mat(c,met=0,p=.6,isik=0,doku=None,kenar=.35,kir=.18,derin=.28):
@@ -37,7 +37,7 @@ def mat(c,met=0,p=.6,isik=0,doku=None,kenar=.35,kir=.18,derin=.28):
     else:
         t2=n.new('ShaderNodeTexNoise');t2.inputs['Scale'].default_value=60 if doku=='kumas' else 9;l.new(tc.outputs['Object'],t2.inputs['Vector']);bp.inputs['Strength'].default_value=.3 if doku=='kumas' else .1;l.new(t2.outputs['Fac'],bp.inputs['Height'])
     l.new(bp.outputs[0],b.inputs['Normal']);M[k]=m;return m
-CEL=lambda:mat('#dbe3ec',.72,.3);KCEL=lambda:mat('#8995a3',.75,.38);BIC=lambda:mat('#f4f8fc',.45,.22);ALT=lambda:mat('#ffc038',.7,.3);DERI=lambda:mat('#6a4224',0,.6);KDER=lambda:mat('#3a2415',0,.6);SIY=lambda:mat('#120d0c',0,.3);TEN=lambda:mat('#ffc79c',0,.5,kenar=.1,kir=.03,derin=.62);ZIN=lambda:mat('#98a3b0',.75,.4,doku='zincir');KIR=lambda:mat('#c4211a',0,.75,doku='kumas')
+CEL=lambda:mat('#dbe3ec',.72,.3);KCEL=lambda:mat('#8995a3',.75,.38);BIC=lambda:mat('#ffd24a',.5,.25,.45) if EV else mat('#f4f8fc',.45,.22);ALT=lambda:mat('#ffc038',.7,.3);DERI=lambda:mat('#6a4224',0,.6);KDER=lambda:mat('#3a2415',0,.6);SIY=lambda:mat('#120d0c',0,.3);TEN=lambda:mat('#ffc79c',0,.5,kenar=.1,kir=.03,derin=.62);ZIN=lambda:mat('#98a3b0',.75,.4,doku='zincir');KIR=lambda:mat('#c4211a',0,.75,doku='kumas')
 kum=lambda c:mat(c,0,.78,doku='kumas')
 class grup:
     def __init__(s,x=0,y=0,z=0,r=(0,0,0),mx=None,o=1): s.a=(x,y,z,r,mx,o)
@@ -231,20 +231,23 @@ def k4():
     kalkan_uzun(.37,1.0,mat('#2452b8',0,.42),a,ss)
 T={'1':(d1,b1,k1,lambda:kilic(),CEL,ALT,ZIN),'2':(d2,b2,k2,lambda:kilic(1.35,.12),CEL,CEL,ZIN),'3':(d3,b3,k3,lambda:kilic(1.25,.1,.3,tas='#2ad0c8'),KCEL,ALT,ZIN),'4':(d4,b4,k4,lambda:kilic(1.35,.13,tas='#36b0ff'),CEL,ALT,ZIN)}
 S=23;BY=.13
-def kur(no,poz):
-    global B
+def kur(no,poz,ev=0):
+    global B,EV
+    EV=ev
     bpy.ops.wm.read_factory_settings(use_empty=True);M.clear();B=None;D,H,K,W,zrh,sus,ust=T[no]
-    s={'d':.25,'y':1,'v':-.55}[poz];vr=poz=='v'
+    s={'d':.25,'y':1,'v':-.55,'1':.75,'2':1.1,'3':-.5,'4':-.85}[poz];vr=poz=='v'
     with grup(r=(0,0,YAW)):
         for q in(-1,1):
-            a=q*s;kl=max(0,-a)*.14 if poz=='y' else 0
-            bacak((q*.19,0,.62+BY),(q*(.25 if poz!='y' else .2),.02+.3*a,.13+kl),zrh(),zrh(),s)
-        with grup(0,-.07 if vr else 0,BY+(.03 if poz=='y' else (-.04 if vr else 0)),r=(.14 if vr else .03,0,-.28 if vr else 0)):
+            a=q*s;kl=max(0,-a)*.2 if poz in 'y1234' else 0
+            bacak((q*.19,0,.62+BY),(q*(.25 if poz not in 'y1234' else .2),(.02+.3*a if poz not in '1234' else .02+.42*a),.13+kl),zrh(),zrh(),s)
+        with grup(0,-.07 if vr else 0,BY+(.03 if poz=='y' else .055*abs(s) if poz in '1234' else (-.04 if vr else 0)),r=(.14 if vr else .03,0,-.28 if vr else 0)):
             D(s);O=(.51,0,1.13);C=(-.51,0,1.13)
             if vr: d,e,yo=(.62,-.34,1.12),(.44,-.66,1.14),(.55,-.75,.42)
             else: d,e,yo=(.72,.05,.88+.02*s),(.72,-.32-.06*s,.86),(.34,-.02,1)
             kol(O,d,e,ust(),zrh(),sus());omuzluk(O,1,zrh(),ALT())
-            with grup(*e,mx=yon(yo)): el(zrh());W()
+            with grup(*e,mx=yon(yo)):
+                el(zrh())
+                with grup(o=1.15 if ev else 1): W()
             d2_,e2=((-.8,.02,.88),(-.68,-.36+.05*s,.84)) if not vr else ((-.82,.1,.92),(-.78,-.24,.88))
             kol(C,d2_,e2,ust(),zrh(),sus());omuzluk(C,-1,zrh(),ALT())
             with grup(e2[0]-.05,e2[1]-.12,e2[2]+.02,r=(-.08,0,-.62),o=.86): K()
@@ -259,6 +262,27 @@ def sahne(px):
     for loc,en,c,b in [((-3.5,-5,6.5),620,(1,.92,.8),1.6),((4.5,4,4.5),900,(.55,.75,1),1.6),((-5,3.5,3),420,(1,.6,.35),1.4)]:
         d=bpy.data.lights.new('l','AREA');d.energy=en;d.color=c;d.size=b;o=bpy.data.objects.new('l',d);s.collection.objects.link(o);o.location=loc;o.rotation_euler=(V((0,0,1.1))-V(loc)).to_track_quat('-Z','Y').to_euler()
     c=bpy.data.cameras.new('c');o=bpy.data.objects.new('c',c);s.collection.objects.link(o);s.camera=o;c.type='ORTHO';c.ortho_scale=3.75;a=.4;m=V((0,0,1.34));o.location=m+V((0,-cos(a),sin(a)))*20;o.rotation_euler=(m-o.location).to_track_quat('-Z','Y').to_euler();s.render.resolution_x=s.render.resolution_y=px
+# Kıyafet renkleri için maske: 1 gövde (kırmızı), 2 pelerin ve kuşak (yeşil)
+BOL={'#14908e':1,'#8995a3':1,'#a51f1a':2,'#c4211a':2}
+def maske():
+    s=bpy.context.scene
+    for m in bpy.data.materials:
+        n=m.node_tree.nodes;l=m.node_tree.links;q=BOL.get(m.name[:7],0);e=n.new('ShaderNodeEmission');e.inputs[0].default_value=(q==1,q==2,0,1);e.inputs[1].default_value=1 if q else 0;l.new(e.outputs[0],next(z for z in n if z.type=='OUTPUT_MATERIAL').inputs[0])
+    for o in s.objects:
+        if o.type=='LIGHT': o.hide_render=True
+    s.cycles.samples=12;s.cycles.use_denoising=False
 if __name__=='__main__':
+    if ORN=='oyun':
+        for ev in (0,1):
+            for poz in 'd1234v':
+                kur(NO,poz,ev);sahne(144);bpy.context.scene.cycles.samples=48;f=os.path.join(os.path.abspath(CIK),'o%s_%d%s'%(NO,ev,poz))
+                for e in('','_m'):
+                    if e: maske()
+                    bpy.context.scene.render.filepath=f+e+'.png';bpy.ops.render.render(write_still=True)
+        kur(NO,'d');sahne(440);f=os.path.join(os.path.abspath(CIK),'o%s_b'%NO)
+        for e in('','_m'):
+            if e: maske()
+            bpy.context.scene.render.filepath=f+e+'.png';bpy.ops.render.render(write_still=True)
+        sys.exit()
     if ORN=='blend': kur(NO,'d');sahne(900);bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(os.path.join(CIK,'sovalye-%s.blend'%NO)),compress=True);sys.exit()
     for poz,px in(('d',620),('y',300),('v',300)): kur(NO,poz);sahne(px);bpy.context.scene.render.filepath=os.path.join(os.path.abspath(CIK),'t%s_%s.png'%(NO,poz));bpy.ops.render.render(write_still=True)

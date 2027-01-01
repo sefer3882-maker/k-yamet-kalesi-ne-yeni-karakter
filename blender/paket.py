@@ -1,0 +1,15 @@
+# Çizilen kareleri sayfa yapıp index.html içine koyar: python3 paket.py <ad>=<klasör>/<önek> ...
+import sys,io,base64,re,os
+from PIL import Image
+D=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','index.html');h=open(D).read()
+def veri(im,q): b=io.BytesIO();im.save(b,'WEBP',quality=q,method=6,alpha_quality=90);return 'data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()
+m=re.search(r'/\*BLR\*/(.*?)/\*BLR\*/',h,re.S);V=dict(re.findall(r"^(\w+):(\[.*\]),$",m.group(1),re.M))
+for a in sys.argv[1:]:
+    ad,on=a.split('=');S=[]
+    for e in('','_m'):
+        K=[Image.open('%s_%d%s%s.png'%(on,ev,k,e)).convert('RGBA') for ev in(0,1) for k in 'd1234v'];n=K[0].width;t=Image.new('RGBA',(n*6,n*2))
+        for i,k in enumerate(K): t.paste(k,(i%6*n,i//6*n))
+        S+=[(t,e),(Image.open(on+'_b'+e+'.png').convert('RGBA'),e)]
+    S=[S[0],S[2],S[1],S[3]];V[ad]='['+','.join("'"+veri(i.convert('RGB') if e else i,35 if e else 84)+"'" for i,e in S)+']';print(ad,len(V[ad])//1024,'KB')
+y='/*BLR*/const BLR={\n'+''.join(k+':'+v+',\n' for k,v in V.items())+'};/*BLR*/'
+open(D,'w').write(h[:m.start()]+y+h[m.end():])
