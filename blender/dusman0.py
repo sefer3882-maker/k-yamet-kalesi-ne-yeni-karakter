@@ -1,4 +1,4 @@
-# Kale Ovası düşmanları: python dusman0.py <klasör> <okA,okB,kalA,kalB,barA,barB,zinA,zinB> [örnek sayısı | blend]
+# Kale Ovası düşmanları: python dusman0.py <klasör> <okA,okB,kalA,kalB,barA,barB,zinA,zinB> [örnek sayısı | blend | oyun]
 import sys,os
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import sovalye2 as Q, zombi as ZM
@@ -78,7 +78,8 @@ def kalB(s,p):
         kol2(t,g,-1,(-.7,-.1,.95),(-.5,-.45,.9),(0,0,1))
         for q in(-1,1):
             with grup(q*.47,0,1.1,r=(0,q*.4,0)): dondur([(.24,-.05),(.22,.07),(.12,.15),(0,.17)],g,kal=.02,n=22);dondur([(.05,0),(0,.2)],GRI(),(0,0,.14),n=8)
-        with grup(-.36,-.62 if not v else -.55,.86,r=(-.05,0,-.42)):
+        if not KIRIK:
+          with grup(-.36,-.62 if not v else -.55,.86,r=(-.05,0,-.42)):
             kutu(0,0,0,.84,.07,1.12,GRI(),.06);kutu(0,-.03,0,.7,.05,.98,PAS('#8a5a3a'),.04)
             for x in(-.24,.24):
                 for z in(-.36,0,.36): dondur([(.07,0),(.05,.05),(0,.2)],CEL(),(x,-.05,z),rot=(pi/2,0,0),n=12)
@@ -142,6 +143,7 @@ def zinB(s,p):   # zindan mahkûmu, güllesi
             kafa(t);gz(-.155,-.37,1.52,.06,'#ffd21a');gz(.16,-.37,1.54,.09,'#ffd21a');agiz(1.27,.17,.1,5);top(0,-.415,1.42,.045,IC(),(1,.5,.8));m=mat('#5a4a3a',0,.85)
             [kil([(.38*sin(a),.06-.2*cos(a),1.84),(.47*sin(a),.06-.25*cos(a),1.62),(.5*sin(a)+.03*(i%2),.08-.27*cos(a),1.28-.08*(i%3))],[.07,.07,.008],m) for i,a in enumerate([-2.9+.48*j for j in range(13)]) if abs(a)>.75];top(0,.08,1.74,.41,m,(1,.95,.62))
             [kil([(x,-.3,1.16),(x*1.1,-.33,1.02),(x*.8,-.3,.86+.04*(i%2))],[.055,.05,.006],m) for i,x in enumerate((-.2,-.1,0,.1,.2))]
+KIRIK=0   # 1: kalkanı kırılmış hali
 D0=dict(okA=okA,okB=okB,kalA=kalA,kalB=kalB,barA=barA,barB=barB,zinA=zinA,zinB=zinB)
 def kur(no,poz):
     bpy.ops.wm.read_factory_settings(use_empty=True);M.clear();Q.B=None;s={'d':.35,'y':1,'v':-.5,'1':.75,'2':1.1,'3':-.5,'4':-.85}[poz]
@@ -149,4 +151,10 @@ def kur(no,poz):
 if __name__=='__main__':
     for no in NO.split(','):
         if ORN=='blend': kur(no,'d');sahne(900);bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(os.path.join(CIK,no+'.blend')),compress=True);continue
+        if ORN=='oyun':   # ikinci satır: kalkansız
+            for ev in range(2 if no[:3]=='kal' else 1):
+                KIRIK=ev
+                for poz in 'd1234v'+('' if ev else 'b'):
+                    kur(no,'d' if poz=='b' else poz);sahne(440 if poz=='b' else 144);bpy.context.scene.cycles.samples=48;bpy.context.scene.render.filepath=os.path.join(os.path.abspath(CIK),no+'_'+('b' if poz=='b' else str(ev)+poz)+'.png');bpy.ops.render.render(write_still=True)
+            continue
         for poz,px in(('d',560),('v',300)): kur(no,poz);sahne(px);bpy.context.scene.render.filepath=os.path.join(os.path.abspath(CIK),no+'_'+poz+'.png');bpy.ops.render.render(write_still=True)
