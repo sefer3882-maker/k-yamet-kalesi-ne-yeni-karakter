@@ -64,3 +64,5 @@ kale, 3 başlangıç kahramanı, bosslar, normal düşmanlar, ağaç ve kayalar.
 - 3.5: güçlü karaktere artan baskı, yerinde durana atış, sıçrayan dayanıklı elitler, görünen şimşek, tekrar eden altın kazancı yarıya.
 - 3.4: dalga sistemi (12 düzen), minik sürüler, mızraklı, humbaracı, keskin okçu, konuk düşmanlar, oyun yöneticisi.
 - Sırada: 2. aşama (Blender, önce Şövalye) ya da "Sonrası için fikirler". Kullanıcı seçecek.
+
+- Görsel yenileme (Blender): sırayla, parça parça. Her parçada seçenek sunulur, yalnız seçilen oyuna girer. 1. parça: Şövalye (`ornek-sovalye.png`).
