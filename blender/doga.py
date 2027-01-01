@@ -87,15 +87,19 @@ def toprak(c1,c2,c3,sk=1.0):   # döngülü gürültü: 4 boyutlu çember üstü
     for i,c in enumerate((c1,c2,c3)): e[i].color=(lin(c[1:3]),lin(c[3:5]),lin(c[5:7]),1)
     x=n.new('ShaderNodeMixRGB');x.blend_type='MULTIPLY';x.inputs[0].default_value=.5;l.new(r.outputs[0],x.inputs[1]);r2=n.new('ShaderNodeValToRGB');r2.color_ramp.elements[0].position=.35;r2.color_ramp.elements[0].color=(.45,.45,.5,1);r2.color_ramp.elements[1].position=.62;l.new(gur(9,3),r2.inputs[0]);l.new(r2.outputs[0],x.inputs[2]);l.new(x.outputs[0],b.inputs['Base Color'])
     bp=n.new('ShaderNodeBump');bp.inputs['Strength'].default_value=.6;bp.inputs['Distance'].default_value=.08;l.new(gur(6,4),bp.inputs['Height']);l.new(bp.outputs[0],b.inputs['Normal']);return m
-def sar(x,y,f):   # kenara yakınsa karşı kenara da koy
+def sar_(x,y,f):   # kenara yakınsa karşı kenara da koy
     H=KR/sin(EG)
     for i in(-1,0,1):
         for j in(-1,0,1):
             X=x+i*KR;Y=y+j*H
             if abs(X)<KR/2+.5 and abs(Y)<H/2+.6: f(X,Y)
-def zemin(no,rs,cesit=0):
-    H=KR/sin(EG);A=no=='zemA';ag([(-9,-9,0),(9,-9,0),(9,9,0),(-9,9,0)],[(0,1,2,3)],toprak('#1b3020','#264428','#35562c') if A else toprak('#332a20','#343a24','#454829',1.3))
+CES=None   # (ortak tohum, çeşit tohumu): kenardakiler bütün karelerde aynı, içeridekiler çeşide göre
+def zemin(no,rs,gec=0):
+    H=KR/sin(EG);A=no=='zemA';gec or ag([(-9,-9,0),(9,-9,0),(9,9,0),(-9,9,0)],[(0,1,2,3)],toprak('#1b3020','#264428','#35562c') if A else toprak('#332a20','#343a24','#454829',1.3))
     P=lambda:(rs.uniform(-KR/2,KR/2),rs.uniform(-H/2,H/2))
+    def sar(x,y,f):
+        ken=abs(x)>KR/2-.62 or abs(y)>H/2-.75
+        if CES is None or ken==(gec==0): sar_(x,y,f)
     for i in range(70 if A else 42):
         x,y=P();k=rs.uniform(.8,1.35);s=rs.random();sar(x,y,lambda X,Y:ot(X,Y,random.Random(s),('#4f7a34','#3f6a2e','#5f8a3c') if A else ('#6a6a3a','#56603a','#7a6f42'),k))
     if A:
@@ -107,19 +111,19 @@ def zemin(no,rs,cesit=0):
         for i in range(3): x,y=P();a=rs.uniform(0,3);sar(x,y,lambda X,Y:(uzuv((X-.13*cos(a),Y-.13*sin(a),.04),(X+.13*cos(a),Y+.13*sin(a),.04),.028,.028,b),[top(X+q*.15*cos(a)+w*.035*sin(a),Y+q*.15*sin(a)-w*.035*cos(a),.045,.042,b) for q in(-1,1) for w in(-1,1)]))
         for i in range(3): x,y=P();a=rs.uniform(-.5,.5);sar(x,y,lambda X,Y:(uzuv((X,Y,0),(X+.2*sin(a),Y+.1,.42),.014,.014,TAH('#8a6a44')),[levha([(0,0),(.05,.03),(.05,.14),(0,.11)],.012,kum('#9a2418'),(X+.14*sin(a),Y+.07,.3),(-.2,a,q)) for q in(0,2.1,4.2)]))
         x,y=P();sar(x,y,lambda X,Y:[levha([(.02,0),(.05,.0),(.34,.1),(.36,.16),(.06,.05)],.02,mat('#8a7f78',.5,.6,kir=.5),(X,Y,.03),(-pi/2+.1,0,.7))])
-def yolkur(no,rs):   # x boyunca birleşen toprak ya da taş yol
-    A=no=='zemA'
+def yolkur(no,rs,dik=0):   # x (dik: y) boyunca birleşen toprak ya da taş yol
+    A=no=='zemA';e_=sin(EG);K=lambda x,y:(y*e_,x/e_) if dik else (x,y)
     w=lambda x,f:.06*sin(x/KR*2*pi*3+f)+.04*sin(x/KR*2*pi*7+2*f);n=90;g=1.05
-    v=[(-4.5+9*i/n,y,z) for y,z in((-g,-.02),(-g+.16,.03),(0,.05),(g-.16,.03),(g,-.02)) for i in range(n+1)];v=[(x,y+(w(x,1) if y<0 else w(x,4) if y>0 else 0),z) for x,y,z in v];f=[(j*(n+1)+i,j*(n+1)+i+1,(j+1)*(n+1)+i+1,(j+1)*(n+1)+i) for j in range(4) for i in range(n)]
+    v=[(-4.5+9*i/n,y,z) for y,z in((-g,-.02),(-g+.16,.03),(0,.05),(g-.16,.03),(g,-.02)) for i in range(n+1)];v=[(x,y+(w(x,1) if y<0 else w(x,4) if y>0 else 0),z) for x,y,z in v];v=[(*K(x,y),z) for x,y,z in v];f=[(j*(n+1)+i,j*(n+1)+i+1,(j+1)*(n+1)+i+1,(j+1)*(n+1)+i) for j in range(4) for i in range(n)]
     ag(v,f,toprak('#3d3024','#513f2b','#645035',2) if A else toprak('#2c241d','#3a2f24','#483b2d',2))
     def sx(x,f): [f(x+i*KR) for i in(-1,0,1) if abs(x+i*KR)<KR/2+.5]
     if A:
-        for i in range(34): x=rs.uniform(-3.2,3.2);y=rs.uniform(-.85,.85);r=rs.uniform(.03,.08);s=rs.random();sx(x,lambda X:top(X,y,.05,r,TAS(['#9a8f80','#857a6c'][s>.5]),(1.25,1,.5),(0,0,s*3)))
+        for i in range(34): x=rs.uniform(-3.2,3.2);y=rs.uniform(-.85,.85);r=rs.uniform(.03,.08);s=rs.random();sx(x,lambda X:top(*K(X,y),.05,r,TAS(['#9a8f80','#857a6c'][s>.5]),(1.25,1,.5),(0,0,s*3)))
     else:
         for j in range(5):
             for i in range(13):
-                x=-KR/2+KR*(i+.5*(j%2))/13;y=-.78+.39*j+rs.uniform(-.03,.03);s=rs.random();a=rs.uniform(-.12,.12);rs.random()<.88 and sx(x,lambda X:kutu(X,y,.04,.43,.33,.09,TAS(['#7d7a74','#8d8a84','#6d6a66'][int(s*3)]),.045,(0,0,a)))
-    for i in range(26): x=rs.uniform(-3.2,3.2);q=rs.choice([-1,1]);y=q*1.05+w(x,1 if q<0 else 4);s=rs.random();sx(x,lambda X:ot(X,y,random.Random(s),('#4f7a34','#3f6a2e') if A else ('#6a6a3a','#56603a'),.9))
+                x=-KR/2+KR*(i+.5*(j%2))/13;y=-.78+.39*j+rs.uniform(-.03,.03);s=rs.random();a=rs.uniform(-.12,.12);rs.random()<.88 and sx(x,lambda X:kutu(*K(X,y),.04,*((.33*e_,.43/e_) if dik else (.43,.33)),.09,TAS(['#7d7a74','#8d8a84','#6d6a66'][int(s*3)]),.045,(0,0,a)))
+    for i in range(26): x=rs.uniform(-3.2,3.2);q=rs.choice([-1,1]);y=q*1.05+w(x,1 if q<0 else 4);s=rs.random();sx(x,lambda X:ot(*K(X,y),random.Random(s),('#4f7a34','#3f6a2e') if A else ('#6a6a3a','#56603a'),.9))
 def kus(px,py=None,en=KR,boy=None):   # yukarıdan kamera
     s=bpy.context.scene;sahne(px);o=s.camera;c=o.data;c.ortho_scale=en;o.location=V((0,-cos(EG),sin(EG)))*20;o.rotation_euler=(-o.location).to_track_quat('-Z','Y').to_euler();s.render.resolution_y=py or px
     for q in list(s.objects):
@@ -130,10 +134,18 @@ def ciz(f): bpy.context.scene.render.filepath=os.path.join(os.path.abspath(CIK),
 if __name__=='__main__':
     for no in NO.split(','):
         bas()
+        if no[:3]=='zem' and ORN=='oyun':   # 3 kare ve iki yönde yol
+            for k in(sys.argv[4] if len(sys.argv)>4 else 'abcyd'):
+                bas()
+                if k in 'yd': yolkur(no,random.Random(5),k=='d');kus(*((160,480) if k=='d' else (480,160)))
+                else: CES=1;zemin(no,random.Random(11));zemin(no,random.Random(50+ord(k)),1);kus(480)
+                bpy.context.scene.cycles.samples=64;ciz(no+'_'+k)
+            continue
         if no[:3]=='zem':
             for yol in(0,1):
                 bas();yolkur(no,random.Random(5)) if yol else zemin(no,random.Random(11));kus(480,160 if yol else 480);ciz(no+('_y' if yol else '_z'))
             continue
         L[no](random.Random(4))
+        if ORN=='oyun': sahne(160 if no[:3]=='kay' else 232);bpy.context.scene.cycles.samples=96;ciz(no);continue
         if ORN=='blend': sahne(900);bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(os.path.join(CIK,no+'.blend')),compress=True);continue
-        sahne(192 if ORN=='oyun' else 520);ciz(no)
+        sahne(520);ciz(no)

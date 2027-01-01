@@ -44,13 +44,14 @@ kale, 3 başlangıç kahramanı, bosslar, normal düşmanlar, ağaç ve kayalar.
 - Zombiler ölünce yere yığılsın.
 - Her haritaya ayrı renk havası: mezarlık mor ve sisli, Ejder Dağı kızıl ve küllü.
 
-## Durum (5.1)
+## Durum (5.2)
 - 1. aşama bitti: karakterler, derinlik, zemin, emoji yerine çizim, ışık ve hava.
 - Ek olarak yapıldı: yeni ana ekran, hissedilen güçler, pazar fiyatları, zorluk ayarı.
 - 3.0: zombiler yere yığılıyor, boss girişi, evrimleşen silah elde görünüyor.
 - 3.1: zayıf kahramanlar güçlendi (Okçu, Büyücü, Suikastçı, İmam, Yeniçeri, Gece Bekçisi), Pehlivan biraz azaldı.
 - 3.2: kale dakikalar geçtikçe çatlıyor ve yanıyor.
 - 3.3: her haritanın kendi renk havası var; menü ve oyun içi emojiler çizime döndü.
+- 5.2: Kale Ovası zemini savaş alanı (3 kare, kenarları ortak) ve kırık taş yol (yatay, dikey ayrı); çam, meşe ve kaya Blender modeliyle, seyrek olarak kuzgunlu çam, fenerli lanetli ağaç ve kılıç saplı kaya (`blender/doga.py <klasör> zemB,camA,camB,agaA,agaB,kayA,kayB oyun`). 7. parça: fıçı, mezar, sandık ve eşya seçenekleri (`ornek-esya.png`, `blender/esya.py`).
 - 5.1: dalga düşmanları Blender modeliyle: Kalkanlı Saf, Mızraklı Akıncı, Keskin Okçu, Humbaracı (9 harita, renkleri haritaya göre boyanır) ve sıçanlar (4 harita) (`blender/dalga.py <klasör> safA,mizB,kesA,humA,sicB oyun`, `paket.py safli=<klasör>/safA mizrakli=<klasör>/mizB keskin=<klasör>/kesA humbaraci=<klasör>/humA sican=<klasör>/sicB`). 6. parça: ağaç, kaya ve zemin seçenekleri (`ornek-doga.png`, `blender/doga.py`).
 - 5.0: Kale Ovası kalesinin dört hasar aşaması ve alevler Blender modeliyle çiziliyor (`blender/kale.py <klasör> 2 hasar`, `kale.py <klasör> 2 alev`, `paket.py kale0h1=<klasör>/kale2h1.png ... "alev=<klasör>/alev_#.png"`). Alev bütün haritaların yanan kalelerinde kullanılıyor. 5. parça: dalga düşmanları seçenekleri (`ornek-dalga-dusmanlari.png`, `blender/dalga.py`).
 - 4.9: Ölü Okçu (iskelet), Kalkanlı Ölü (demir kapı kalkan, kırılınca kalkansız), Barutçu (elinde bomba) ve Zincirci (demir maske, kanca) Blender modeliyle çiziliyor (`blender/dusman0.py <klasör> okB,kalB,barB,zinA oyun`, `paket.py iskelet=<klasör>/okB kalkanli=<klasör>/kalB barutcu=<klasör>/barB zincirci=<klasör>/zinA`). Dalga düşmanları (Kalkanlı Saf, Mızraklı Akıncı, Keskin Okçu, Humbaracı, sıçanlar) hâlâ eski çizim.
