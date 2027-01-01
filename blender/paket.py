@@ -6,6 +6,7 @@ def veri(im,q): b=io.BytesIO();im.save(b,'WEBP',quality=q,method=6,alpha_quality
 m=re.search(r'/\*BLR\*/(.*?)/\*BLR\*/',h,re.S);V=dict(re.findall(r"^(\w+):(\[.*\]),$",m.group(1),re.M))
 for a in sys.argv[1:]:
     ad,on=a.split('=');S=[]
+    if on.endswith('.png'): V[ad]="['"+veri(Image.open(on).convert('RGBA'),86)+"']";print(ad,len(V[ad])//1024,'KB');continue   # tek resim (kale, yapı)
     for e in('','_m'):
         K=[Image.open('%s_%d%s%s.png'%(on,ev,k,e)).convert('RGBA') for ev in(0,1) for k in 'd1234v' if os.path.exists('%s_%d%s%s.png'%(on,ev,k,e))];n=K[0].width;t=Image.new('RGBA',(n*6,n*(len(K)//6)))
         for i,k in enumerate(K): t.paste(k,(i%6*n,i//6*n))

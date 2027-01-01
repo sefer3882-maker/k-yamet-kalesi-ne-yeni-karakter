@@ -44,13 +44,14 @@ kale, 3 başlangıç kahramanı, bosslar, normal düşmanlar, ağaç ve kayalar.
 - Zombiler ölünce yere yığılsın.
 - Her haritaya ayrı renk havası: mezarlık mor ve sisli, Ejder Dağı kızıl ve küllü.
 
-## Durum (4.7)
+## Durum (4.8)
 - 1. aşama bitti: karakterler, derinlik, zemin, emoji yerine çizim, ışık ve hava.
 - Ek olarak yapıldı: yeni ana ekran, hissedilen güçler, pazar fiyatları, zorluk ayarı.
 - 3.0: zombiler yere yığılıyor, boss girişi, evrimleşen silah elde görünüyor.
 - 3.1: zayıf kahramanlar güçlendi (Okçu, Büyücü, Suikastçı, İmam, Yeniçeri, Gece Bekçisi), Pehlivan biraz azaldı.
 - 3.2: kale dakikalar geçtikçe çatlıyor ve yanıyor.
 - 3.3: her haritanın kendi renk havası var; menü ve oyun içi emojiler çizime döndü.
+- 4.8: Kale Ovası kalesi "Selçuklu Kalesi" modeliyle çiziliyor (`blender/kale.py <klasör> 2 oyun`, `paket.py kale0=<klasör>/kale2.png`), bayraklar dalgalanıyor, hasar aşamaları üstüne biniyor. 4. parça: Kale Ovası düşmanları seçenekleri (`ornek-kale-ovasi-dusmanlar.png`, `blender/dusman0.py`).
 - 4.7: sıradan zombi, Çürük Köylü ve Mumya "Mezar Ölüsü" modeliyle çiziliyor (`blender/zombi.py <klasör> 3 oyun`, `paket.py zombi=<klasör>/z3`). 3. parça: kale seçenekleri (`ornek-kale.png`, `blender/kale.py`).
 - 4.6: Şövalye Blender modeliyle çiziliyor (Selçuklu, 6 kare, evrimleşmiş kılıç, tüm kıyafetler). Yenilemek için `blender/sovalye2.py <klasör> 3 oyun`, sonra `blender/paket.py sov=<klasör>/o3`. 2. parça: sıradan zombi (`ornek-zombi.png`, `blender/zombi.py`).
 - 4.5: hikâye modu (9 bölüm, yıldızlar, Kıyamet Fatihi kıyafeti). Sıradaki: Blender ile görseller (önce örnek, sonra onay).

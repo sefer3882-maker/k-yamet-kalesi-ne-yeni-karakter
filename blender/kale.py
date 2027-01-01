@@ -1,4 +1,4 @@
-# Kale Ovası kalesi seçenekleri: python kale.py <klasör> <1|2|3|4> [örnek sayısı | blend]
+# Kale Ovası kalesi seçenekleri: python kale.py <klasör> <1|2|3|4> [örnek sayısı | blend | oyun]
 import sys,os,random
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import sovalye2 as Q
@@ -105,4 +105,5 @@ if __name__=='__main__':
     bpy.ops.wm.read_factory_settings(use_empty=True);M.clear();Q.B=None
     with grup(r=(0,0,0)): T[NO](random.Random(7))
     if ORN=='blend': kamera(900);bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(os.path.join(CIK,'kale-%s.blend'%NO)),compress=True);sys.exit()
+    if ORN=='oyun': kamera(480);bpy.context.scene.cycles.samples=80;bpy.context.scene.render.filepath=os.path.join(os.path.abspath(CIK),'kale%s.png'%NO);bpy.ops.render.render(write_still=True);sys.exit()
     kamera(700);bpy.context.scene.render.filepath=os.path.join(os.path.abspath(CIK),'k%s.png'%NO);bpy.ops.render.render(write_still=True)
