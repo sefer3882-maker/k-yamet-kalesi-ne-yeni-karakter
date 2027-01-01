@@ -44,13 +44,14 @@ kale, 3 başlangıç kahramanı, bosslar, normal düşmanlar, ağaç ve kayalar.
 - Zombiler ölünce yere yığılsın.
 - Her haritaya ayrı renk havası: mezarlık mor ve sisli, Ejder Dağı kızıl ve küllü.
 
-## Durum (4.1)
+## Durum (4.2)
 - 1. aşama bitti: karakterler, derinlik, zemin, emoji yerine çizim, ışık ve hava.
 - Ek olarak yapıldı: yeni ana ekran, hissedilen güçler, pazar fiyatları, zorluk ayarı.
 - 3.0: zombiler yere yığılıyor, boss girişi, evrimleşen silah elde görünüyor.
 - 3.1: zayıf kahramanlar güçlendi (Okçu, Büyücü, Suikastçı, İmam, Yeniçeri, Gece Bekçisi), Pehlivan biraz azaldı.
 - 3.2: kale dakikalar geçtikçe çatlıyor ve yanıyor.
 - 3.3: her haritanın kendi renk havası var; menü ve oyun içi emojiler çizime döndü.
+- 4.2: kan efekti (damla, yerde iz, boss patlaması), Ayarlar'da 🩸 Kan aç/kapat. Kullanıcı izni: her yeni sürümde eski link de güncellenir.
 - 4.1: ortaçağ ses efektleri, ekran yalnız hasar alınca titrer, çöl zehri titreşim hatası düzeldi, kutsal su yeniden çizildi.
 - 4.0: telefona uygulama gibi kurulum (sw.js, manifest, maske simge), internetsiz oynama.
 - 3.9: günlük meydan okuma (7 kural), pazarda 4 özel geliştirme, 4 parıltılı kıyafet.
