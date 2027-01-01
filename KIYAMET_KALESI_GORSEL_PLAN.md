@@ -44,14 +44,14 @@ kale, 3 başlangıç kahramanı, bosslar, normal düşmanlar, ağaç ve kayalar.
 - Zombiler ölünce yere yığılsın.
 - Her haritaya ayrı renk havası: mezarlık mor ve sisli, Ejder Dağı kızıl ve küllü.
 
-## Durum (3.5)
+## Durum (3.6)
 - 1. aşama bitti: karakterler, derinlik, zemin, emoji yerine çizim, ışık ve hava.
 - Ek olarak yapıldı: yeni ana ekran, hissedilen güçler, pazar fiyatları, zorluk ayarı.
 - 3.0: zombiler yere yığılıyor, boss girişi, evrimleşen silah elde görünüyor.
 - 3.1: zayıf kahramanlar güçlendi (Okçu, Büyücü, Suikastçı, İmam, Yeniçeri, Gece Bekçisi), Pehlivan biraz azaldı.
 - 3.2: kale dakikalar geçtikçe çatlıyor ve yanıyor.
 - 3.3: her haritanın kendi renk havası var; menü ve oyun içi emojiler çizime döndü.
+- 3.6: ses motoru (9 harita ezgisi, boss ve Kıyamet Lordu müziği, 16 kahramana ayrı silah sesi), kılıç izi, patlama, alev topu, iksir gölü çizimleri.
 - 3.5: güçlü karaktere artan baskı, yerinde durana atış, sıçrayan dayanıklı elitler, görünen şimşek, tekrar eden altın kazancı yarıya.
 - 3.4: dalga sistemi (12 düzen), minik sürüler, mızraklı, humbaracı, keskin okçu, konuk düşmanlar, oyun yöneticisi.
-- İstenen sıradaki işler: ses ve müzik, silah efektleri.
 - Sırada: 2. aşama (Blender, önce Şövalye) ya da "Sonrası için fikirler". Kullanıcı seçecek.
