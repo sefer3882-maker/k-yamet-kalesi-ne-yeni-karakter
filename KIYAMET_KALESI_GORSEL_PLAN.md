@@ -44,13 +44,14 @@ kale, 3 başlangıç kahramanı, bosslar, normal düşmanlar, ağaç ve kayalar.
 - Zombiler ölünce yere yığılsın.
 - Her haritaya ayrı renk havası: mezarlık mor ve sisli, Ejder Dağı kızıl ve küllü.
 
-## Durum (5.7)
+## Durum (5.8)
 - 1. aşama bitti: karakterler, derinlik, zemin, emoji yerine çizim, ışık ve hava.
 - Ek olarak yapıldı: yeni ana ekran, hissedilen güçler, pazar fiyatları, zorluk ayarı.
 - 3.0: zombiler yere yığılıyor, boss girişi, evrimleşen silah elde görünüyor.
 - 3.1: zayıf kahramanlar güçlendi (Okçu, Büyücü, Suikastçı, İmam, Yeniçeri, Gece Bekçisi), Pehlivan biraz azaldı.
 - 3.2: kale dakikalar geçtikçe çatlıyor ve yanıyor.
 - 3.3: her haritanın kendi renk havası var; menü ve oyun içi emojiler çizime döndü.
+- 5.8: İmam = ak sakallı hoca (`suik_imam.py <klasör> imaA oyun`). Suikastçı A ve B beğenilmedi; üç yeni seçenek suiC, suiD, suiE (`ornek-suikastci-2.png`). 12. parça: Simyacı ve Yeniçeri seçenekleri (`ornek-simyaci-yeniceri.png`, `blender/simya_yeni.py`).
 - 5.7: Okçu = Selçuklu okçusu, Büyücü = ak sakallı büyücü (`okcu_buyucu.py <klasör> okcB,buyA oyun`); vuruş karesi, evrim hali ve kıyafet renkleri çalışıyor. Aynı gövdeyi kullanan Avcı, Bekçi, Ozan, Yeniçeri, Simyacı, Ruh Çağıran eski çizimde. 11. parça: Suikastçı ve İmam seçenekleri (`ornek-suikastci-imam.png`, `blender/suik_imam.py`). Kara Kamp'taki Kara Şövalye de sırada.
 - 5.6: haritadaki özel yerler Blender modeliyle, bütün haritalarda: Selçuklu çeşmesi (adı Şifa Çeşmesi oldu), taşa saplı kutsal kılıç, kemikli savaş otağı, gömülü sandık (`yer.py <klasör> kuyB,sunB,kamB,defA oyun`; kıpırdayan parçalar `yerBL`). **Kale Ovası tamamlandı.** 10. parça: Okçu ve Büyücü seçenekleri (`ornek-okcu-buyucu.png`, `blender/okcu_buyucu.py`).
 - 5.5: Zombi Kral (ölü hükümdar, krB) ve Koçbaşı Devi (koçbaşı taşıyan dev, kdA) Blender modeliyle, yürüme ve vuruş pozlarıyla (`boss.py <klasör> krB,kdA oyun`, `paket.py hukumdar=<klasör>/krB kocbasi=<klasör>/kdA`). 9. parça: kuyu, sunak, kamp, define seçenekleri (`ornek-yer.png`, `blender/yer.py`).
