@@ -8,7 +8,7 @@ for a in sys.argv[1:]:
     ad,on=a.split('=');S=[]
     if '#' in on:   # hareketli resim: kareler yan yana
         K=[Image.open(on.replace('#',str(i))).convert('RGBA') for i in range(99) if os.path.exists(on.replace('#',str(i)))];n=K[0].width;t=Image.new('RGBA',(n*len(K),n));[t.paste(k,(i*n,0)) for i,k in enumerate(K)];V[ad]="['"+veri(t,86)+"']";print(ad,len(V[ad])//1024,'KB');continue
-    if on.endswith('.png'): V[ad]="['"+veri(Image.open(on).convert('RGBA'),86)+"']";print(ad,len(V[ad])//1024,'KB');continue   # tek resim (kale, yapı)
+    if on.endswith('.png'): V[ad]="['"+veri(Image.open(on).convert('RGBA'),66 if ad.startswith('sahne') else 86)+"']";print(ad,len(V[ad])//1024,'KB');continue   # tek resim (kale, yapı)
     for e in('','_m'):
         if not os.path.exists(on+'_b'+e+'.png') and (e or not os.path.exists(on+'_0d.png')): S+=[None,None];continue   # maskesiz model
         K=[Image.open('%s_%d%s%s.png'%(on,ev,k,e)).convert('RGBA') for ev in(0,1) for k in 'd1234v' if os.path.exists('%s_%d%s%s.png'%(on,ev,k,e))];n=K[0].width;t=Image.new('RGBA',(n*6,n*(len(K)//6)))
