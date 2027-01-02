@@ -10,10 +10,10 @@ for a in sys.argv[1:]:
         K=[Image.open(on.replace('#',str(i))).convert('RGBA') for i in range(99) if os.path.exists(on.replace('#',str(i)))];n=K[0].width;t=Image.new('RGBA',(n*len(K),n));[t.paste(k,(i*n,0)) for i,k in enumerate(K)];V[ad]="['"+veri(t,86)+"']";print(ad,len(V[ad])//1024,'KB');continue
     if on.endswith('.png'): V[ad]="['"+veri(Image.open(on).convert('RGBA'),86)+"']";print(ad,len(V[ad])//1024,'KB');continue   # tek resim (kale, yapı)
     for e in('','_m'):
-        if not os.path.exists(on+'_b'+e+'.png'): S+=[None,None];continue   # maskesiz model
+        if not os.path.exists(on+'_b'+e+'.png') and (e or not os.path.exists(on+'_0d.png')): S+=[None,None];continue   # maskesiz model
         K=[Image.open('%s_%d%s%s.png'%(on,ev,k,e)).convert('RGBA') for ev in(0,1) for k in 'd1234v' if os.path.exists('%s_%d%s%s.png'%(on,ev,k,e))];n=K[0].width;t=Image.new('RGBA',(n*6,n*(len(K)//6)))
         for i,k in enumerate(K): t.paste(k,(i%6*n,i//6*n))
-        S+=[(t,e),(Image.open(on+'_b'+e+'.png').convert('RGBA'),e)]
+        b=on+'_b'+e+'.png';S+=[(t,e),(Image.open(b).convert('RGBA'),e) if os.path.exists(b) else None]
     S=[S[0],S[2],S[1],S[3]];V[ad]='['+','.join("'"+(veri(i[0].convert('RGB') if i[1] else i[0],35 if i[1] else 84) if i else '')+"'" for i in S)+']';print(ad,len(V[ad])//1024,'KB')
 y='/*BLR*/const BLR={\n'+''.join(k+':'+v+',\n' for k,v in V.items())+'};/*BLR*/'
 open(D,'w').write(h[:m.start()]+y+h[m.end():])
