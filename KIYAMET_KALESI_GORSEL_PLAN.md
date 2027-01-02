@@ -44,13 +44,14 @@ kale, 3 başlangıç kahramanı, bosslar, normal düşmanlar, ağaç ve kayalar.
 - Zombiler ölünce yere yığılsın.
 - Her haritaya ayrı renk havası: mezarlık mor ve sisli, Ejder Dağı kızıl ve küllü.
 
-## Durum (5.9)
+## Durum (6.0)
 - 1. aşama bitti: karakterler, derinlik, zemin, emoji yerine çizim, ışık ve hava.
 - Ek olarak yapıldı: yeni ana ekran, hissedilen güçler, pazar fiyatları, zorluk ayarı.
 - 3.0: zombiler yere yığılıyor, boss girişi, evrimleşen silah elde görünüyor.
 - 3.1: zayıf kahramanlar güçlendi (Okçu, Büyücü, Suikastçı, İmam, Yeniçeri, Gece Bekçisi), Pehlivan biraz azaldı.
 - 3.2: kale dakikalar geçtikçe çatlıyor ve yanıyor.
 - 3.3: her haritanın kendi renk havası var; menü ve oyun içi emojiler çizime döndü.
+- 6.0: Kara Şövalye = ölüm şövalyesi, hem kamp bossu hem kahraman (`kara.py <klasör> karA oyun`, vuruş karesi bossta da var). Demirci, Avcı, Derviş, Gölge (`dortlu.py <klasör> dem,avc,der,gol oyun`); Gölge'nin ikizi de aynı model. Barut fıçısı böyle kalıyor (sadece düşmana zarar). Eski çizimde kalan kahramanlar: Rahibe, Cellat, Bekçi, Pehlivan, Ozan, Ruh Çağıran.
 - 5.9: Suikastçı = çöl haşhaşisi (`suik_imam.py <klasör> suiB oyun`), Simyacı = çılgın mucit, Yeniçeri = klasik (`simya_yeni.py <klasör> simA,yenA oyun`). 13. parça: Kara Şövalye seçenekleri (`ornek-kara-sovalye.png`, `blender/kara.py`); kampta uyanan boss ve kahraman aynı modeli kullanacak.
 - 5.8: İmam = ak sakallı hoca (`suik_imam.py <klasör> imaA oyun`). Suikastçı A ve B beğenilmedi; üç yeni seçenek suiC, suiD, suiE (`ornek-suikastci-2.png`). 12. parça: Simyacı ve Yeniçeri seçenekleri (`ornek-simyaci-yeniceri.png`, `blender/simya_yeni.py`).
 - 5.7: Okçu = Selçuklu okçusu, Büyücü = ak sakallı büyücü (`okcu_buyucu.py <klasör> okcB,buyA oyun`); vuruş karesi, evrim hali ve kıyafet renkleri çalışıyor. Aynı gövdeyi kullanan Avcı, Bekçi, Ozan, Yeniçeri, Simyacı, Ruh Çağıran eski çizimde. 11. parça: Suikastçı ve İmam seçenekleri (`ornek-suikastci-imam.png`, `blender/suik_imam.py`). Kara Kamp'taki Kara Şövalye de sırada.
