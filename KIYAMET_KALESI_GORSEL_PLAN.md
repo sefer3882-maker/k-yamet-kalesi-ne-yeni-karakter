@@ -44,14 +44,15 @@ kale, 3 başlangıç kahramanı, bosslar, normal düşmanlar, ağaç ve kayalar.
 - Zombiler ölünce yere yığılsın.
 - Her haritaya ayrı renk havası: mezarlık mor ve sisli, Ejder Dağı kızıl ve küllü.
 
-## Durum (6.3)
+## Durum (6.4)
 - 1. aşama bitti: karakterler, derinlik, zemin, emoji yerine çizim, ışık ve hava.
 - Ek olarak yapıldı: yeni ana ekran, hissedilen güçler, pazar fiyatları, zorluk ayarı.
 - 3.0: zombiler yere yığılıyor, boss girişi, evrimleşen silah elde görünüyor.
 - 3.1: zayıf kahramanlar güçlendi (Okçu, Büyücü, Suikastçı, İmam, Yeniçeri, Gece Bekçisi), Pehlivan biraz azaldı.
 - 3.2: kale dakikalar geçtikçe çatlıyor ve yanıyor.
 - 3.3: her haritanın kendi renk havası var; menü ve oyun içi emojiler çizime döndü.
-- 6.3: 11 yoldaş, Ruh Çağıran iskeleti ve Avcı kurdu (`yoldas.py <klasör> koy,mez,... oyun`, anahtarlar `y_k0..y_k8, y_sifa, y_nisan, y_isk, y_kurt`). Alt satır: yoldaşta eli boş esir, iskelette evrimli hâl. Balıkçı ağı (`agCiz`) yenilendi, Oduncu artık balta atar gibi görünür. Sırada: silah simgeleri, ana ekran ve menüler, ikinci harita.
+- 6.4: 65 simge Blender modeli (`simge.py <klasör> hepsi oyun`, sonra `simgeduzelt.py <klasör> <hedef>`, `paket.py sim3=<hedef>/#.png`; sıra `SIM3` ile `TUM` aynı olmalı). Seviye kartı, pazar, yadigâr, koleksiyon ve rehberde büyük simge kutusu (`buyukSim`, `hepBuyuk`). Sol alttaki silah yuvaları büyüdü.
+- 6.3: 11 yoldaş, Ruh Çağıran iskeleti ve Avcı kurdu (`yoldas.py <klasör> koy,mez,... oyun`, anahtarlar `y_k0..y_k8, y_sifa, y_nisan, y_isk, y_kurt`). Alt satır: yoldaşta eli boş esir, iskelette evrimli hâl. Balıkçı ağı (`agCiz`) yenilendi, Oduncu artık balta atar gibi görünür. Sırada: ana ekran ve menüler, ikinci harita.
 - 6.2: Uçan silahlar (`silah.py <klasör> sA,sB oyun`, `paket.py sil_okA=<klasör>/okA.png ...`): A normal, B silah evrimleşince. Kan damlaları yuvarlak ve parlak (`damlaAl`), düşman mermileri parlak küre (`korAl`), iksir gölü, şok halkası ve vuruş tozu yenilendi. Hasar ve çarpışma ölçüleri aynı.
 - 6.1: Rahibe, Cellat, Gece Bekçisi, Pehlivan, Ozan, Ruh Çağıran (`altili.py <klasör> rah,cel,bek,peh,oza,ruh oyun`). **Bütün kahramanlar Blender modeliyle.** Kara Şövalye bossuna üç dişli mızrak hücumu (`SAL.mizrak`: .85 sn kızıl çizgi, sonra atlayış; canı yarının altındayken iki kez). Sıradaki eski çizimler: uçan silahlar ve efektler, yardımcı iskeletler, yoldaşlar, öteki haritalar.
 - 6.0: Kara Şövalye = ölüm şövalyesi, hem kamp bossu hem kahraman (`kara.py <klasör> karA oyun`, vuruş karesi bossta da var). Demirci, Avcı, Derviş, Gölge (`dortlu.py <klasör> dem,avc,der,gol oyun`); Gölge'nin ikizi de aynı model. Barut fıçısı böyle kalıyor (sadece düşmana zarar). Eski çizimde kalan kahramanlar: Rahibe, Cellat, Bekçi, Pehlivan, Ozan, Ruh Çağıran.
