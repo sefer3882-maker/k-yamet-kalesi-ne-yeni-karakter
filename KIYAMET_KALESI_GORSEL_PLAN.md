@@ -44,13 +44,14 @@ kale, 3 başlangıç kahramanı, bosslar, normal düşmanlar, ağaç ve kayalar.
 - Zombiler ölünce yere yığılsın.
 - Her haritaya ayrı renk havası: mezarlık mor ve sisli, Ejder Dağı kızıl ve küllü.
 
-## Durum (6.5)
+## Durum (6.6)
 - 1. aşama bitti: karakterler, derinlik, zemin, emoji yerine çizim, ışık ve hava.
 - Ek olarak yapıldı: yeni ana ekran, hissedilen güçler, pazar fiyatları, zorluk ayarı.
 - 3.0: zombiler yere yığılıyor, boss girişi, evrimleşen silah elde görünüyor.
 - 3.1: zayıf kahramanlar güçlendi (Okçu, Büyücü, Suikastçı, İmam, Yeniçeri, Gece Bekçisi), Pehlivan biraz azaldı.
 - 3.2: kale dakikalar geçtikçe çatlıyor ve yanıyor.
 - 3.3: her haritanın kendi renk havası var; menü ve oyun içi emojiler çizime döndü.
+- 6.6: Diğer 8 haritanın yapısı Blender modeli (blender/kaleler.py): kilise, orman kulübesi, buz kulesi, çöl tapınağı, terk edilmiş ev, bataklık evi, kral kalesi, yanardağ. Her birinin kendi çatlak, gedik ve alev yerleri var (KHB).
 - 6.5: Ana ekran sahnesi Blender'da (`ana.py <klasör> <A|B|C> örnek genişlik [suru]`: A kızıl ay, B gece, C şafak; anahtarlar `sahneA..C`, `suruA..C`). Her açılışta sıradaki hava gelir (`kk-hava`, `sahS`), yalnız onun resmi açılır. Gök, ay, dağ, kuş ve öndeki zombiler canvas (`SAHR`, `sahneYap`, `sahneCiz`). Yeni `vitrin()` (Savaşa hazırlan, günlük), kahraman paneli `.kpan`, harita kartı `.hrt`, menü arkası `--arka`.
 - 6.4: 65 simge Blender modeli (`simge.py <klasör> hepsi oyun`, sonra `simgeduzelt.py <klasör> <hedef>`, `paket.py sim3=<hedef>/#.png`; sıra `SIM3` ile `TUM` aynı olmalı). Seviye kartı, pazar, yadigâr, koleksiyon ve rehberde büyük simge kutusu (`buyukSim`, `hepBuyuk`). Sol alttaki silah yuvaları büyüdü.
 - 6.3: 11 yoldaş, Ruh Çağıran iskeleti ve Avcı kurdu (`yoldas.py <klasör> koy,mez,... oyun`, anahtarlar `y_k0..y_k8, y_sifa, y_nisan, y_isk, y_kurt`). Alt satır: yoldaşta eli boş esir, iskelette evrimli hâl. Balıkçı ağı (`agCiz`) yenilendi, Oduncu artık balta atar gibi görünür. Sırada: ikinci harita, Kıyamet Lordu.
